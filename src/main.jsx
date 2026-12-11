@@ -1539,7 +1539,7 @@ function ClaudeSyncCard({sync}){
  return <section className="settingsCard syncCard on">
   <div className="settingsCardText"><h3><UserRound/> Tu progreso</h3><p>Se guarda en <b>tu cuenta de Claude</b> y se sincroniza solo entre el móvil y el iPad: abre este mismo enlace en los dos. Nadie más puede verlo.</p>
    <p className={`syncStatus ${sync.status}`}>{sync.status==="error"||sync.status==="off"?<CloudOff/>:<Cloud/>}{statusText}</p>
-   <small className="syncHint">¿Tienes progreso en la web antigua (labquiz-2-0.vercel.app)? Cuando vuelva a abrir, descarga allí una copia de seguridad y restáurala aquí abajo: se une con lo que ya tengas, no se pierde nada.</small>
+   <small className="syncHint">¿Tenías progreso solo en la web antigua? Ábrela en labquiz-2-0.vercel.app/?antigua, descarga allí una copia de seguridad y restáurala aquí abajo: se une con lo que ya tengas, no se pierde nada.</small>
   </div>
   <div className="settingsActions"><button className="primary" type="button" onClick={sync.syncNow} disabled={sync.status==="syncing"||sync.status==="off"}><RefreshCw/> Sincronizar ahora</button></div>
  </section>;

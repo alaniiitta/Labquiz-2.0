@@ -3,5 +3,13 @@
     "deploymentEnabled": {
       "claude/*": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/((?!api/).*)",
+      "missing": [{ "type": "query", "key": "antigua" }],
+      "destination": "https://alaniiitta.github.io/Labquiz-2.0/",
+      "permanent": false
+    }
+  ]
 }
