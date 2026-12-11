@@ -22,7 +22,7 @@ import {SaveToShareButton} from "./components/ShareWhatsApp.jsx";
 import {RealExamPage,RealExamsCard} from "./components/RealExam.jsx";
 import {explainQuestion} from "./lib/explainQuestion.js";
 import {EXAM_HISTORY_KEY,loadExamHistory,clearExamSession,clearTestSession,createBackup,loadSavedExam,loadSavedTest,saveExamSession,loadUserData,migrateDuplicateProgress,parseBackup,saveTestSession,saveUserData} from "./lib/storage.js";
-import {EXAM_DATE,getCountdown} from "./lib/studyPlan.js";
+import {getExamDate,getExamDateValue,setExamDate,daysUntilExam,getCountdown,DAILY_GOAL_NO_DATE} from "./lib/studyPlan.js";
 import {buildTopicIndex} from "./lib/summaryLinks.js";
 import {MIN_PASSWORD,USER_PATTERN,accountInfo,changePassword,createRecoveryCode,loadSyncSettings,loginAccount,logoutAccount,pushSync,registerAccount,resetPassword,saveSyncSettings} from "./lib/sync.js";
 import {mergeUserData,syncFingerprint,syncSignature} from "./lib/syncMerge.js";
@@ -249,8 +249,34 @@ const shareItems=questions=>questions.map(question=>({key:getQuestionIdForProgre
 const formatClock=ms=>{const total=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;return `${h?h+":":""}${String(m).padStart(h?2:1,"0")}:${String(sec).padStart(2,"0")}`};
 const formatScore=value=>value.toLocaleString("es-ES",{maximumFractionDigits:2}).replace("-","−");
 
+// Aviso de versión nueva: compara el JS publicado con el que está cargado (iOS guarda la app instalada
+// en caché y a veces sigue mostrando la versión anterior). Se mira al abrir, al volver a la app y cada 30 min.
+function useNewVersion(){
+ const [available,setAvailable]=useState(false);
+ useEffect(()=>{
+  if(!import.meta.env.PROD) return;
+  const current=[...document.querySelectorAll('script[type="module"][src]')].map(script=>new URL(script.src,location.href).pathname.split("/").pop()).find(name=>/^index-.*\.js$/.test(name));
+  if(!current) return;
+  let stopped=false;
+  const check=async()=>{
+   if(stopped||document.visibilityState==="hidden") return;
+   try{
+    const response=await fetch(`${import.meta.env.BASE_URL}index.html?v=${Date.now()}`,{cache:"no-store"});
+    if(!response.ok) return;
+    const latest=(await response.text()).match(/assets\/(index-[^"']+\.js)/)?.[1];
+    if(latest&&latest!==current) setAvailable(true);
+   }catch{}
+  };
+  const first=setTimeout(check,4000);const timer=setInterval(check,30*60*1000);
+  const onVisible=()=>{if(document.visibilityState==="visible")check()};
+  document.addEventListener("visibilitychange",onVisible);
+  return()=>{stopped=true;clearTimeout(first);clearInterval(timer);document.removeEventListener("visibilitychange",onVisible)};
+ },[]);
+ return available;
+}
 function App(){
  const [page,setPage]=useState("home"),[selected,setSelected]=useState(null),[mobile,setMobile]=useState(false),[testConfig,setTestConfig]=useState({topicId:null,mode:"topic",questionIds:null,sessionId:0}),[focusSection,setFocusSection]=useState(null),[examConfig,setExamConfig]=useState({resume:false,sessionId:0}),[userData,setUserData]=useState(()=>migrateDuplicateProgress(loadUserData(),progressAliases));
+ const newVersion=useNewVersion();
  const show=p=>{setPage(p);setMobile(false);window.scrollTo(0,0)};
  const [reviewTab,setReviewTab]=useState(()=>loadReviewPrefs().tab??"practice");
  // returnTo: apartado del resumen desde el que se lanzó el test, para poder volver a él al acabar
@@ -313,6 +339,7 @@ function App(){
   <div className="svgDefs" aria-hidden="true" dangerouslySetInnerHTML={{__html:visualSummaryDefs}}/>
   <main className={page==="test"||page==="exam"||page==="realexam"?"testMain":""}><header className={page==="home"?"homeHeader":""}><button className="mobileMenu" type="button" onClick={()=>setMobile(true)} aria-label="Abrir menú"><Menu/></button><div><span className="eyebrow">OPOSICIONES · LABORATORIO</span><h1>{page==="home"?"Hola, Alana 👋":currentGroup?currentGroup.label:pageTitle(page)}</h1></div></header>
   {currentGroup&&page!=="test"&&hubTabs}
+  {newVersion&&<div className="updateBanner" role="status"><span><b>Hay una versión nueva de LabQuiz</b><small>Tu progreso se queda igual.</small></span><button type="button" className="primary" onClick={()=>location.reload()}>Actualizar</button></div>}
   {saveFailed&&<div className="saveWarning" role="alert"><b>⚠️ Tu progreso no se está guardando en este navegador.</b> Puede que el almacenamiento esté lleno o bloqueado (por ejemplo, en modo privado). Descarga una copia de seguridad para no perder tus datos. <button className="homeTextButton" type="button" onClick={()=>go("settings")}>Ir a Configuración <ChevronRight/></button></div>}
   {page==="home"&&<HomePage go={go} openTest={openTest} openExam={openExam} progress={userData.progress} examHistory={userData.examHistory} examDeleted={userData.examHistoryDeleted} reviewHistory={userData.reviewHistory} planChecks={userData.planChecks} onTogglePlan={togglePlanCheck} onSetPlanTopics={(day,ids)=>setPlanCheck(day,"topics",ids)}/>}
   {page==="summaries"&&<SummaryPage progress={userData.progress} openTopic={t=>openSummaryAt(t.id)}/>}
@@ -355,8 +382,10 @@ const pageTitle=p=>({methods:"Métodos y pruebas",exams:"Mis simulacros",reviews
 function ExamCountdown({go}){
  const [now,setNow]=useState(()=>new Date());
  useEffect(()=>{const timer=setInterval(()=>setNow(new Date()),1000);return ()=>clearInterval(timer)},[]);
+ const examDate=getExamDate();
  const {days,hours,minutes,seconds,isPast}=getCountdown(now);
- const examDateLabel=EXAM_DATE.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+ if(!examDate) return null;
+ const examDateLabel=examDate.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
  return <section className="homeCountdown" aria-labelledby="countdown-title">
   <div className="countdownInfo"><span className="eyebrow"><Hourglass/> EXAMEN OPE</span><h3 id="countdown-title">{isPast?"¡El examen ya está aquí!":"Cuenta atrás hasta el examen"}</h3><p>{examDateLabel}</p></div>
   <div className="countdownBlocks">
@@ -409,8 +438,8 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
  const [savedExam]=useState(()=>loadResumableExam());
  const [savedTest]=useState(()=>loadResumableTest());
  const today=new Date();today.setHours(0,0,0,0);
- const examDay=new Date(EXAM_DATE);examDay.setHours(0,0,0,0);
- const daysLeft=Math.round((examDay-today)/86400000);
+const examDate=getExamDate();
+ const daysLeft=daysUntilExam(today);
  const topicRows=useMemo(()=>topics.map(topic=>{const questions=getQuestionBank(topic.id);const {answered,attempts,correct}=getTopicProgress(questions,progress,topic.id);return {topic,total:questions.length,seen:answered,attempts,accuracy:attempts?Math.round(correct/attempts*100):null}}).filter(row=>row.total),[progress,activeScopeKey]);
  const [allTopics,setAllTopics]=useState(false);
  const total=topicRows.reduce((sum,row)=>sum+row.total,0);
@@ -421,8 +450,8 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
  const totals=Object.values(progress).reduce((sum,state)=>({right:sum.right+(state?.vecesAcertada??0),seen:sum.seen+(state?.vecesVista??0)}),{right:0,seen:0});
  const accuracy=totals.seen?Math.round(totals.right/totals.seen*100):null;
  const answeredToday=Object.values(progress).filter(state=>(state?.ultimaVezVista??0)>=today.getTime()).length;
- const finalDays=daysLeft<=2;
- const dailyTarget=finalDays?Math.max(20,Math.min(failed,80)):Math.min(300,Math.max(60,Math.ceil(unseen/Math.max(1,daysLeft-2))+Math.min(failed,40)));
+ const finalDays=daysLeft!=null&&daysLeft>=0&&daysLeft<=2;
+ const dailyTarget=daysLeft==null||daysLeft<0?DAILY_GOAL_NO_DATE:finalDays?Math.max(20,Math.min(failed,80)):Math.min(300,Math.max(60,Math.ceil(unseen/Math.max(1,daysLeft-2))+Math.min(failed,40)));
  const exams=useMemo(()=>examRows(examHistory,progress,examDeleted),[examHistory,progress,examDeleted]);
  const reviews=useMemo(()=>reviewRows(reviewHistory),[reviewHistory]);
  const unusedForExams=useMemo(()=>total-usedExamQuestionIds(examHistory,progress,examDeleted).size,[total,examHistory,progress,examDeleted]);
@@ -430,7 +459,7 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
  const pct=value=>`${value} %`;
  const reviewPcts=reviews.map(row=>row.score.pct);
  return <div className="homeDashboard home2">
-  <p className="home2Countdown"><Hourglass/><span>{daysLeft>0?<>Faltan <b>{daysLeft} días</b> · examen el</>:daysLeft===0?<b>¡Hoy es el examen! Mucha suerte</b>:<b>El examen ya pasó</b>} {EXAM_DATE.toLocaleDateString("es-ES",{day:"numeric",month:"long"})}</span></p>
+  {examDate&&daysLeft>=0&&<p className="home2Countdown"><Hourglass/><span>{daysLeft>0?<>Faltan <b>{daysLeft} días</b> · examen el</>:<b>¡Hoy es el examen! Mucha suerte</b>} {examDate.toLocaleDateString("es-ES",{day:"numeric",month:"long"})}</span></p>}
   {(savedExam||savedTest)&&<button type="button" className="home2Resume" onClick={()=>savedExam?openExam(true):openTest(null)}><Play/><div><b>{savedExam?"Tienes un simulacro a medias":"Tienes un test a medias"}</b><small>{savedExam?`${Object.keys(savedExam.answers).length} de ${savedExam.questions.length} respondidas`:`${Object.keys(savedTest.answers).length} de ${savedTest.questions.length} respondidas`}</small></div><span>Continuar <ChevronRight/></span></button>}
   <section className="home2Start" aria-label="Empezar">
    <div className="home2Card fresh">
@@ -462,7 +491,7 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
      <div><dt>Falladas por repasar</dt><dd>{failed.toLocaleString("es-ES")}</dd></div>
     </dl>
    </div>
-   {daysLeft>0&&unseen>0&&<p className="home2Pace">Te quedan <b>{unseen.toLocaleString("es-ES")}</b> sin ver: unas <b>{Math.ceil(unseen/daysLeft)}</b> al día para verlas todas.</p>}
+   {daysLeft!=null&&daysLeft>0&&unseen>0&&<p className="home2Pace">Te quedan <b>{unseen.toLocaleString("es-ES")}</b> sin ver: unas <b>{Math.ceil(unseen/daysLeft)}</b> al día para verlas todas.</p>}
    <span className="home2Sub">{allTopics?"Todos los temas":"Para reforzar"}</span>
    <div className="home2TopicList">{(allTopics?topicRows:weakTopicRows(topicRows)).map(row=><HomeTopicRow key={row.topic.id} row={row} onOpen={()=>openTest(row.topic.id)}/>)}</div>
    <small className="home2StripNote">Aciertos: <b className="bad">menos de 65 %</b> · <b className="mid">65–79 %</b> · <b className="good">80 % o más</b>. Toca un tema para hacer un test.</small>
@@ -940,8 +969,7 @@ const dayKey=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2
 const SIMULACRUM_DAYS=[21,17,14,10,7,4];
 function StudyPlan({progress,planChecks={},onToggle,onSetTopics,openTest,openExam,go}){
  const today=new Date();today.setHours(0,0,0,0);
- const examDay=new Date(EXAM_DATE);examDay.setHours(0,0,0,0);
- const daysLeft=Math.round((examDay-today)/86400000);
+ const daysLeft=daysUntilExam(today)??-1;
  const key=dayKey(today);
  const checks=planChecks[key]??{};
  const all=getAllQuestions();
@@ -1314,6 +1342,9 @@ function SettingsPage({sync,userData,onRestore,onThemeChange,onExamScope}){
  const importInput=useRef(null);
  const [message,setMessage]=useState(null);
  const progressCount=Object.keys(userData.progress??{}).length;
+ const [examDateValue,setExamDateValue]=useState(getExamDateValue);
+ const [examDateSaved,setExamDateSaved]=useState(getExamDateValue);
+ const saveExamDate=value=>{setExamDate(value);setExamDateSaved(value);setExamDateValue(value)};
  const favoritesCount=userData.favorites?.length??0;
 
  const exportBackup=async()=>{
@@ -1355,6 +1386,7 @@ function SettingsPage({sync,userData,onRestore,onThemeChange,onExamScope}){
   {Object.keys(examScopes).map(topicId=><ExamScopeSwitch key={topicId} className="settingsCard scopeSetting" topicId={topicId} scopes={userData.examScopes} onChange={onExamScope}/>)}
   <SyncCard sync={sync}/>
   <StorageCard/>
+  <section className="settingsCard"><div className="settingsCardText"><h3>Fecha del examen</h3><p>{examDateSaved?<>Examen el <b>{new Date(`${examDateSaved}T12:00`).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</b>. Inicio muestra la cuenta atrás y el objetivo de cada día se calcula con los días que faltan.</>:<>Sin fecha: no hay cuenta atrás y el objetivo es de {DAILY_GOAL_NO_DATE} preguntas al día. Cuando anuncien el examen, ponla aquí.</>}</p></div><div className="settingsActions examDateRow"><input type="date" value={examDateValue} min={new Date().toISOString().slice(0,10)} onChange={e=>setExamDateValue(e.target.value)} aria-label="Fecha del examen"/><button className="primary" disabled={!examDateValue||examDateValue===examDateSaved} onClick={()=>saveExamDate(examDateValue)}><CalendarDays/> Guardar fecha</button>{examDateSaved&&<button className="secondary" onClick={()=>saveExamDate("")}>Quitar fecha</button>}</div></section>
   <section className="settingsCard"><div className="settingsCardText"><h3>Copia de seguridad</h3><p>Incluye tu dominio por tema, respuestas, preguntas falladas y favoritas.</p><div className="backupSummary"><span><b>{progressCount}</b> preguntas con actividad</span><span><b>{favoritesCount}</b> favoritas</span></div></div><div className="settingsActions"><button className="primary" onClick={exportBackup}><Download/> Descargar copia</button><button className="secondary" onClick={()=>importInput.current?.click()}><Upload/> Restaurar copia</button><input ref={importInput} className="backupFileInput" type="file" accept="application/json,.json" onChange={importBackup}/></div></section>
   {message&&<div className={`backupMessage ${message.type}`} role="status">{message.text}</div>}
   <section className="settingsNotice"><h3>Dónde guardarla</h3><p>En iPhone, elige <b>Guardar en Archivos</b> y selecciona iCloud Drive. La copia contiene datos de estudio, pero no contraseñas ni información bancaria.</p></section>

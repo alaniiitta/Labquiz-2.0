@@ -623,3 +623,8 @@ details.realExamCase summary{cursor:pointer;font-weight:750;color:var(--primary)
 .home2Facts div{font-size:13px}.home2Facts dt{white-space:nowrap}.home2Facts dd{font-size:13px}
 .home2Grade{grid-template-columns:minmax(0,auto) minmax(110px,1fr)!important}
 .home2Grade{grid-template-columns:auto minmax(80px,1fr)!important}.home2Delta{white-space:nowrap}
+.examDateRow{flex-wrap:wrap;align-items:center}.examDateRow input[type=date]{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit}
+.updateBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text)}
+.updateBanner span{display:grid;gap:2px}.updateBanner b{font-size:14px}.updateBanner small{font-size:12px;color:var(--muted)}
+.updateBanner .primary{flex:0 0 auto;padding:9px 14px}
+@media(max-width:700px){.updateBanner{margin-inline:18px}}
