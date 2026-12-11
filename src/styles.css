@@ -628,3 +628,5 @@ details.realExamCase summary{cursor:pointer;font-weight:750;color:var(--primary)
 .updateBanner span{display:grid;gap:2px}.updateBanner b{font-size:14px}.updateBanner small{font-size:12px;color:var(--muted)}
 .updateBanner .primary{flex:0 0 auto;padding:9px 14px}
 @media(max-width:700px){.updateBanner{margin-inline:18px}}
+
+.startOverCard .startOverKeep{margin-top:8px}.startOverButton{color:var(--danger)!important;border-color:color-mix(in srgb,var(--danger) 45%,transparent)!important}.startOverButton:disabled{opacity:.5;cursor:default}

@@ -12,6 +12,10 @@
 // - reviewHistory (tests de repaso hechos, aparte de los simulacros): igual que examHistory,
 //   con sus propios borrados (reviewHistoryDeleted).
 // - realExamHistory (intentos de exámenes reales): igual, con realExamHistoryDeleted.
+// - progressReset («Empezar de nuevo»): { at, changedAt }. Gana el de changedAt mayor y se
+//   descarta todo lo estudiado hasta «at» (progreso, confianza, plan, simulacros, repasos y
+//   exámenes reales), venga de donde venga. Aclaraciones, favoritas y temario se conservan.
+//   Restaurar una copia anterior lo anula con { at: 0, changedAt: ahora }.
 // - El tema claro/oscuro es de cada dispositivo y no se sincroniza.
 
 import { mergeConfidence } from "./confidence.js";
@@ -113,11 +117,45 @@ export function syncPayload(data) {
  return rest;
 }
 
+const resetOf = data => isObject(data?.progressReset)
+ ? { at: Number(data.progressReset.at) || 0, changedAt: Number(data.progressReset.changedAt) || 0 } : null;
+const sameReset = (x, y) => (x?.at ?? 0) === (y?.at ?? 0) && (x?.changedAt ?? 0) === (y?.changedAt ?? 0);
+
+function pickReset(a, b) {
+ const x = resetOf(a), y = resetOf(b);
+ if (!x) return y;
+ if (!y) return x;
+ return y.changedAt > x.changedAt ? y : x;
+}
+
+const after = (object, stamp, at) => Object.fromEntries(Object.entries(isObject(object) ? object : {}).filter(([, entry]) => stamp(entry) > at));
+
+// Quita lo estudiado antes del reinicio.
+function applyReset(data, reset) {
+ const at = reset?.at ?? 0;
+ if (!at) return data;
+ const newer = list => (Array.isArray(list) ? list : []).filter(entry => (Number(entry?.endedAt) || 0) > at);
+ return {
+  ...data,
+  progress: after(data.progress, progressStamp, at),
+  confidence: after(data.confidence, entry => Number(entry?.[2]) || 0, at),
+  planChecks: Object.fromEntries(Object.entries(data.planChecks ?? {})
+   .map(([day, tasks]) => [day, after(tasks, change => Number(change?.[1]) || 0, at)])
+   .filter(([, tasks]) => Object.keys(tasks).length)),
+  examHistory: newer(data.examHistory),
+  reviewHistory: newer(data.reviewHistory),
+  realExamHistory: newer(data.realExamHistory),
+ };
+}
+
 export function mergeUserData(a, b) {
  const left = syncPayload(a);
  const right = syncPayload(b);
- const counters = Object.fromEntries(["tests", "answered", "correct", "incorrect", "streak"].map(key => [key, Math.max(Number(left[key]) || 0, Number(right[key]) || 0)]));
- return {
+ const reset = pickReset(left, right);
+ // contadores antiguos: solo cuentan los del lado que ya conoce el último reinicio
+ const counted = [left, right].filter(side => !reset || sameReset(resetOf(side), reset));
+ const counters = Object.fromEntries(["tests", "answered", "correct", "incorrect", "streak"].map(key => [key, Math.max(0, ...counted.map(side => Number(side[key]) || 0))]));
+ return applyReset({
   ...right,
   ...left,
   ...counters,
@@ -132,7 +170,8 @@ export function mergeUserData(a, b) {
   ...mergeExamHistory(left, right),
   ...mergeHistory(left, right, "reviewHistory", "reviewHistoryDeleted", REVIEW_HISTORY_MAX),
   ...mergeHistory(left, right, "realExamHistory", "realExamHistoryDeleted", REAL_EXAM_HISTORY_MAX),
- };
+  ...(reset ? { progressReset: reset } : {}),
+ }, reset);
 }
 
 // Comparación estable para saber si hay algo nuevo que subir o que aplicar.

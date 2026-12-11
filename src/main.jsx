@@ -21,7 +21,7 @@ import SharePage from "./components/SharePage.jsx";
 import {SaveToShareButton} from "./components/ShareWhatsApp.jsx";
 import {RealExamPage,RealExamsCard} from "./components/RealExam.jsx";
 import {explainQuestion} from "./lib/explainQuestion.js";
-import {EXAM_HISTORY_KEY,loadExamHistory,clearExamSession,clearTestSession,createBackup,loadSavedExam,loadSavedTest,saveExamSession,loadUserData,migrateDuplicateProgress,parseBackup,saveTestSession,saveUserData} from "./lib/storage.js";
+import {EXAM_HISTORY_KEY,EXAM_SESSION_KEY,TEST_SESSION_KEY,loadExamHistory,clearExamSession,clearTestSession,createBackup,loadSavedExam,loadSavedTest,saveExamSession,loadUserData,migrateDuplicateProgress,parseBackup,saveTestSession,saveUserData} from "./lib/storage.js";
 import {getExamDate,getExamDateValue,setExamDate,daysUntilExam,getCountdown,DAILY_GOAL_NO_DATE} from "./lib/studyPlan.js";
 import {buildTopicIndex} from "./lib/summaryLinks.js";
 import {MIN_PASSWORD,USER_PATTERN,accountInfo,changePassword,createRecoveryCode,loadSyncSettings,loginAccount,logoutAccount,pushSync,registerAccount,resetPassword,saveSyncSettings} from "./lib/sync.js";
@@ -322,6 +322,8 @@ function App(){
  const deleteExam=id=>setUserData(data=>({...data,examHistory:(data.examHistory??[]).filter(item=>item.id!==id),examHistoryDeleted:{...(data.examHistoryDeleted??{}),[id]:Date.now()}}));
  // los simulacros que versiones anteriores guardaban solo en este dispositivo pasan a la cuenta
  useEffect(()=>{const old=loadExamHistory();if(!old.length)return;setUserData(data=>{const ids=new Set((data.examHistory??[]).map(item=>item.id));return {...data,examHistory:[...(data.examHistory??[]),...old.filter(item=>!ids.has(item.id))].sort((a,b)=>b.endedAt-a.endedAt).slice(0,40)}});try{localStorage.removeItem(EXAM_HISTORY_KEY)}catch{}},[]);
+ // «Empezar de nuevo»: todo lo estudiado hasta ahora se descarta (también en los demás dispositivos al sincronizar)
+ const startOver=()=>{const now=Date.now();[TEST_SESSION_KEY,EXAM_SESSION_KEY,"labquiz.real-exam-session.v1"].forEach(key=>{try{localStorage.removeItem(key)}catch{}});setUserData(data=>({...mergeUserData({...data,progressReset:{at:now,changedAt:now},tests:0,answered:0,correct:0,incorrect:0,streak:0},{}),theme:data.theme}))};
  const accountSync=useSync(userData,setUserData);
  const claudeSync=useClaudeSync(userData,setUserData);
  const sync=claudeSync.active?claudeSync:accountSync;
@@ -358,7 +360,7 @@ function App(){
   {page==="favorites"&&<FavoritesPage favorites={userData.favorites} onToggleFavorite={toggleFavorite} go={go}/>}
   {page==="progress"&&<ProgressPage progress={userData.progress} confidence={userData.confidence??{}} onStart={topicId=>openTest(topicId)}/>}
   {page==="simulacrum"&&<SimulacrumPage go={go}/>}
-  {page==="settings"&&<SettingsPage onExamScope={setExamScope} sync={sync} userData={userData} onRestore={data=>setUserData(current=>{const restored=migrateDuplicateProgress(data,progressAliases);return claudeSync.active?{...mergeUserData(current,restored),theme:current.theme}:restored})} onThemeChange={theme=>setUserData(data=>({...data,theme}))}/>}
+  {page==="settings"&&<SettingsPage onExamScope={setExamScope} sync={sync} userData={userData} onStartOver={startOver} onRestore={data=>setUserData(current=>{const restored={...migrateDuplicateProgress(data,progressAliases),progressReset:{at:Number(data.progressReset?.at)||0,changedAt:Date.now()}};return claudeSync.active?{...mergeUserData(current,restored),theme:current.theme}:restored})} onThemeChange={theme=>setUserData(data=>({...data,theme}))}/>}
   </main>
  </div>
 }
@@ -1338,7 +1340,7 @@ function ProgressPage({progress,confidence={},onStart}){
  </div>
 }
 
-function SettingsPage({sync,userData,onRestore,onThemeChange,onExamScope}){
+function SettingsPage({sync,userData,onRestore,onStartOver,onThemeChange,onExamScope}){
  const importInput=useRef(null);
  const [message,setMessage]=useState(null);
  const progressCount=Object.keys(userData.progress??{}).length;
@@ -1351,8 +1353,8 @@ function SettingsPage({sync,userData,onRestore,onThemeChange,onExamScope}){
   const content=JSON.stringify(createBackup(userData),null,2);
   const filename=`labquiz-copia-${new Date().toISOString().slice(0,10)}.json`;
   if(inClaude()){
-   try{if(await saveFileInClaude(filename,content)){setMessage({type:"success",text:"Copia creada. Guárdala en Archivos, iCloud Drive o en otro lugar seguro."});return;}}
-   catch(error){if(error?.code==="declined")return;}
+   try{if(await saveFileInClaude(filename,content)){setMessage({type:"success",text:"Copia creada. Guárdala en Archivos, iCloud Drive o en otro lugar seguro."});return true;}}
+   catch(error){if(error?.code==="declined")return false;}
   }
   const url=URL.createObjectURL(new Blob([content],{type:"application/json"}));
   const link=document.createElement("a");
@@ -1363,6 +1365,15 @@ function SettingsPage({sync,userData,onRestore,onThemeChange,onExamScope}){
   link.remove();
   URL.revokeObjectURL(url);
   setMessage({type:"success",text:"Copia creada. Guárdala en Archivos, iCloud Drive o en otro lugar seguro."});
+  return true;
+ };
+
+ const startOver=async()=>{
+  const ok=await askConfirm("Se descargará una copia con todo lo que tienes ahora y después el progreso, los simulacros y los repasos se pondrán a cero (también en tus otros dispositivos). ¿Empezar de nuevo?");
+  if(!ok)return;
+  if(!await exportBackup()){setMessage({type:"error",text:"No se ha podido guardar la copia, así que no se ha borrado nada."});return;}
+  onStartOver();
+  setMessage({type:"success",text:"Listo: empiezas de cero. Guarda bien la copia que se acaba de descargar; con «Restaurar copia» puedes recuperar todo lo anterior."});
  };
 
  const importBackup=async event=>{
@@ -1389,6 +1400,7 @@ function SettingsPage({sync,userData,onRestore,onThemeChange,onExamScope}){
   <section className="settingsCard"><div className="settingsCardText"><h3>Fecha del examen</h3><p>{examDateSaved?<>Examen el <b>{new Date(`${examDateSaved}T12:00`).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</b>. Inicio muestra la cuenta atrás y el objetivo de cada día se calcula con los días que faltan.</>:<>Sin fecha: no hay cuenta atrás y el objetivo es de {DAILY_GOAL_NO_DATE} preguntas al día. Cuando anuncien el examen, ponla aquí.</>}</p></div><div className="settingsActions examDateRow"><input type="date" value={examDateValue} min={new Date().toISOString().slice(0,10)} onChange={e=>setExamDateValue(e.target.value)} aria-label="Fecha del examen"/><button className="primary" disabled={!examDateValue||examDateValue===examDateSaved} onClick={()=>saveExamDate(examDateValue)}><CalendarDays/> Guardar fecha</button>{examDateSaved&&<button className="secondary" onClick={()=>saveExamDate("")}>Quitar fecha</button>}</div></section>
   <section className="settingsCard"><div className="settingsCardText"><h3>Copia de seguridad</h3><p>Incluye tu dominio por tema, respuestas, preguntas falladas y favoritas.</p><div className="backupSummary"><span><b>{progressCount}</b> preguntas con actividad</span><span><b>{favoritesCount}</b> favoritas</span></div></div><div className="settingsActions"><button className="primary" onClick={exportBackup}><Download/> Descargar copia</button><button className="secondary" onClick={()=>importInput.current?.click()}><Upload/> Restaurar copia</button><input ref={importInput} className="backupFileInput" type="file" accept="application/json,.json" onChange={importBackup}/></div></section>
   {message&&<div className={`backupMessage ${message.type}`} role="status">{message.text}</div>}
+  <section className="settingsCard startOverCard"><div className="settingsCardText"><h3>Empezar de nuevo</h3><p>Para preparar otras oposiciones: pone a cero las preguntas vistas, los aciertos, los simulacros y los repasos. Antes se descarga una copia con todo lo que tienes ahora.</p><p className="startOverKeep">Se conservan tus aclaraciones, tus favoritas y el temario que hayas recortado.</p></div><div className="settingsActions"><button className="secondary startOverButton" onClick={startOver} disabled={!progressCount&&!userData.examHistory?.length&&!userData.reviewHistory?.length&&!userData.realExamHistory?.length}><RotateCcw/> Empezar de nuevo</button></div></section>
   <section className="settingsNotice"><h3>Dónde guardarla</h3><p>En iPhone, elige <b>Guardar en Archivos</b> y selecciona iCloud Drive. La copia contiene datos de estudio, pero no contraseñas ni información bancaria.</p></section>
  </div>
 }
