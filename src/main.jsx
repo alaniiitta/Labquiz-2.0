@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
-import {Home,BookOpen,Brain,RotateCcw,BarChart3,Trophy,Search,ChevronRight,Star,FlaskConical,Menu,X,ArrowLeft,Target,Layers3,Settings,Download,Upload,ShieldCheck,CheckCircle2,Moon,Sun,Play,Hourglass,Timer,Flag,LayoutGrid,Sparkles,ExternalLink,NotebookPen,Pencil,Trash2,ClipboardPaste,Copy,Cloud,CloudOff,RefreshCw,LogIn,LogOut,UserRound,Eye,EyeOff,HardDrive,ScrollText,ListChecks,MessageCircle,CalendarDays,Hash,ShieldQuestion,Check,FlaskRound,KeyRound} from "lucide-react";
+import {ChevronDown,ArrowUp,ArrowDown,Home,BookOpen,Brain,RotateCcw,BarChart3,Trophy,Search,ChevronRight,Star,FlaskConical,Menu,X,ArrowLeft,Target,Layers3,Settings,Download,Upload,ShieldCheck,CheckCircle2,Moon,Sun,Play,Hourglass,Timer,Flag,LayoutGrid,Sparkles,ExternalLink,NotebookPen,Pencil,Trash2,ClipboardPaste,Copy,Cloud,CloudOff,RefreshCw,LogIn,LogOut,UserRound,Eye,EyeOff,HardDrive,ScrollText,ListChecks,MessageCircle,CalendarDays,Hash,ShieldQuestion,Check,FlaskRound,KeyRound} from "lucide-react";
 import "./styles.css";
 import "./theme-day.css";
 import "./theme-night.css";
@@ -368,6 +368,40 @@ function ExamCountdown({go}){
  </section>
 }
 
+// Inicio · notas: la última en grande, media y mejor, y la línea de las últimas 10 con la raya del aprobado
+const Sparkline=({values,min,max,pass})=>{
+ const width=160,height=64,n=values.length;
+ const x=i=>n<2?width/2:4+i*((width-8)/(n-1));const y=v=>height-6-(Math.min(max,Math.max(min,v))-min)/(max-min||1)*(height-12);
+ return <svg className="home2Spark" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
+  <line x1="0" x2={width} y1={y(pass)} y2={y(pass)} className="pass"/>
+  {n>1&&<polyline points={values.map((v,i)=>`${x(i)},${y(v)}`).join(" ")}/>}
+  {values.map((v,i)=><circle key={i} cx={x(i)} cy={y(v)} r={i===n-1?3.5:2} className={i===n-1?"last":""}/>)}
+ </svg>;
+};
+function GradeCard({icon,label,values,format,pass,min,max,extra,onOpen}){
+ if(!values.length) return <button type="button" className="home2Grade" onClick={onOpen}><div><span className="home2GradeHead">{icon} {label.replace("Último","Tus")}s</span><small className="home2Empty">Aún no has hecho ninguno</small></div></button>;
+ const last=values[0];const mean=values.reduce((a,b)=>a+b,0)/values.length;const best=Math.max(...values);
+ const diff=values.length>1?last-mean:0;const delta=Math.abs(diff)>=(max-min)/200;
+ return <button type="button" className="home2Grade" onClick={onOpen}>
+  <div>
+   <span className="home2GradeHead">{icon} {label}</span>
+   <strong className="home2GradeBig">{format(last)}</strong>
+   <span className="home2GradeSub">Media <b>{format(Math.round(mean*100)/100)}</b> · {extra(best)}</span>
+   {delta&&<span className={diff>0?"home2Delta up":"home2Delta down"}>{diff>0?<ArrowUp/>:<ArrowDown/>} {diff>0?"por encima":"por debajo"} de tu media</span>}
+  </div>
+  <Sparkline values={values.slice(0,10).reverse()} min={Math.max(min,Math.min(pass,...values.slice(0,10))-(max-min)*0.05)} max={Math.min(max,Math.max(...values.slice(0,10))+(max-min)*0.05)} pass={pass}/>
+ </button>;
+}
+const ProgressRing=({value})=>{const r=40,c=2*Math.PI*r;return <div className="home2Ring"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r={r} className="track"/>{value>0&&<circle cx="48" cy="48" r={r} className="fill" strokeDasharray={`${c*Math.min(100,value)/100} ${c}`} transform="rotate(-90 48 48)"/>}</svg><b>{Math.round(value)} %</b><small>visto</small></div>};
+// Para reforzar: los 5 temas con menos aciertos (con al menos 10 respuestas); si aún no hay, los menos vistos
+const weakTopicRows=rows=>{const rated=rows.filter(row=>row.attempts>=10).sort((a,b)=>a.accuracy-b.accuracy);return (rated.length?rated:[...rows].sort((a,b)=>a.seen/a.total-b.seen/b.total)).slice(0,5)};
+const HomeTopicRow=({row,onOpen})=>{const value=Math.round(row.seen/row.total*100);const level=row.accuracy==null?"":row.accuracy<65?"bad":row.accuracy<80?"mid":"good";
+ return <button type="button" className="home2TopicRow" onClick={onOpen} aria-label={`Tema ${row.topic.id}, ${row.topic.title}: ${value} % visto${row.accuracy==null?"":`, ${row.accuracy} % de aciertos`}`}>
+  <span className="num">{row.topic.id}</span>
+  <span className="info"><b>{row.topic.title}</b><i><em style={{width:`${value}%`}}/></i><small>{value} % visto · {row.seen.toLocaleString("es-ES")} de {row.total.toLocaleString("es-ES")}</small></span>
+  <span className={`acc ${level}`}>{row.accuracy==null?"—":`${row.accuracy} %`}</span>
+ </button>;
+};
 // Inicio: empezar lo que más se usa (repaso sin repetidas y simulacro de 60), el avance del temario
 // y las notas. Las preguntas de hoy salen del mismo cálculo que tenía el plan de estudio.
 function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewHistory}){
@@ -377,7 +411,8 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
  const today=new Date();today.setHours(0,0,0,0);
  const examDay=new Date(EXAM_DATE);examDay.setHours(0,0,0,0);
  const daysLeft=Math.round((examDay-today)/86400000);
- const topicRows=useMemo(()=>topics.map(topic=>{const questions=getQuestionBank(topic.id);const {answered}=getTopicProgress(questions,progress,topic.id);return {topic,total:questions.length,seen:answered}}).filter(row=>row.total),[progress,activeScopeKey]);
+ const topicRows=useMemo(()=>topics.map(topic=>{const questions=getQuestionBank(topic.id);const {answered,attempts,correct}=getTopicProgress(questions,progress,topic.id);return {topic,total:questions.length,seen:answered,attempts,accuracy:attempts?Math.round(correct/attempts*100):null}}).filter(row=>row.total),[progress,activeScopeKey]);
+ const [allTopics,setAllTopics]=useState(false);
  const total=topicRows.reduce((sum,row)=>sum+row.total,0);
  const seen=topicRows.reduce((sum,row)=>sum+row.seen,0);
  const unseen=total-seen;
@@ -385,7 +420,6 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
  // aciertos sobre todas las respuestas dadas y temas vistos casi enteros (90 % o más)
  const totals=Object.values(progress).reduce((sum,state)=>({right:sum.right+(state?.vecesAcertada??0),seen:sum.seen+(state?.vecesVista??0)}),{right:0,seen:0});
  const accuracy=totals.seen?Math.round(totals.right/totals.seen*100):null;
- const doneTopics=topicRows.filter(row=>row.seen/row.total>=0.9).length;
  const answeredToday=Object.values(progress).filter(state=>(state?.ultimaVezVista??0)>=today.getTime()).length;
  const finalDays=daysLeft<=2;
  const dailyTarget=finalDays?Math.max(20,Math.min(failed,80)):Math.min(300,Math.max(60,Math.ceil(unseen/Math.max(1,daysLeft-2))+Math.min(failed,40)));
@@ -413,30 +447,26 @@ function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewH
   <section className="home2Block" aria-labelledby="home2-grades">
    <div className="home2Title"><h3 id="home2-grades">Tus notas</h3></div>
    <div className="home2Grades">
-    <button type="button" className="home2Grade" onClick={()=>go("exams")}>
-     <span className="home2GradeHead"><Trophy/> Simulacros <ChevronRight/></span>
-     {grades.length?<><div className="home2GradeNums"><div><strong>{formatScore(Math.round(grades[0]*100)/100)}</strong><small>última</small></div><div><strong>{formatScore(Math.round(grades.reduce((a,b)=>a+b,0)/grades.length*100)/100)}</strong><small>media</small></div><div><strong>{formatScore(Math.round(Math.max(...grades)*100)/100)}</strong><small>mejor</small></div></div>
-      <div className="examTrend home2Trend">{[...exams].reverse().slice(-12).map(row=><i key={row.entry.id} className={row.score.grade>=5?"pass":""} style={{height:`${Math.max(4,row.score.grade*10)}%`}}/>)}</div></>:<small className="home2Empty">Aún no has hecho ninguno</small>}
-    </button>
-    <button type="button" className="home2Grade" onClick={()=>go("reviews")}>
-     <span className="home2GradeHead"><ListChecks/> Repasos <ChevronRight/></span>
-     {reviewPcts.length?<><div className="home2GradeNums"><div><strong>{pct(reviewPcts[0])}</strong><small>último</small></div><div><strong>{pct(Math.round(reviewPcts.reduce((a,b)=>a+b,0)/reviewPcts.length))}</strong><small>media</small></div><div><strong>{reviews.length}</strong><small>hechos</small></div></div>
-      <div className="examTrend home2Trend">{[...reviews].reverse().slice(-12).map(row=><i key={row.entry.id} className={row.score.pct>=50?"pass":""} style={{height:`${Math.max(4,row.score.pct)}%`}}/>)}</div></>:<small className="home2Empty">Aún no has hecho ninguno</small>}
-    </button>
+    <GradeCard icon={<Trophy/>} label="Último simulacro" values={grades} format={value=>formatScore(Math.round(value*100)/100)} pass={5} min={0} max={10} extra={best=><>Mejor <b>{formatScore(Math.round(best*100)/100)}</b></>} onOpen={()=>go("exams")}/>
+    <GradeCard icon={<ListChecks/>} label="Último repaso" values={reviewPcts} format={value=>pct(Math.round(value))} pass={50} min={0} max={100} extra={()=><><b>{reviewPcts.length}</b> {reviewPcts.length===1?"hecho":"hechos"}</>} onOpen={()=>go("reviews")}/>
    </div>
   </section>
   <section className="home2Block" aria-labelledby="home2-syllabus">
-   <div className="home2Title"><h3 id="home2-syllabus">Tu progreso</h3><button type="button" className="homeTextButton" onClick={()=>openTest(null)}>Por temas <ChevronRight/></button></div>
-   <div className="home2Big"><strong>{total?Math.round(seen/total*100):0} %</strong><span>del temario visto · <b>{seen.toLocaleString("es-ES")}</b> de {total.toLocaleString("es-ES")}</span></div>
-   <div className="home2Bar"><i style={{width:`${total?seen/total*100:0}%`}}/></div>
-   <div className="home2Stats">
-    <div><strong>{answeredToday}<small>/{dailyTarget}</small></strong><span>hoy</span></div>
-    <div><strong>{accuracy==null?"—":`${accuracy} %`}</strong><span>aciertos</span></div>
-    <div><strong>{doneTopics}<small>/{topicRows.length}</small></strong><span>temas vistos</span></div>
+   <div className="home2Title"><h3 id="home2-syllabus">Tu progreso</h3><button type="button" className="homeTextButton" onClick={()=>openTest(null)}>Todos los temas <ChevronRight/></button></div>
+   <div className="home2Overview">
+    <ProgressRing value={total?seen/total*100:0}/>
+    <dl className="home2Facts">
+     <div><dt>Vistas</dt><dd>{seen.toLocaleString("es-ES")} de {total.toLocaleString("es-ES")}</dd></div>
+     <div><dt>Aciertos</dt><dd>{accuracy==null?"—":`${accuracy} %`}</dd></div>
+     <div><dt>Hoy</dt><dd>{answeredToday} de {dailyTarget}</dd></div>
+     <div><dt>Falladas por repasar</dt><dd>{failed.toLocaleString("es-ES")}</dd></div>
+    </dl>
    </div>
    {daysLeft>0&&unseen>0&&<p className="home2Pace">Te quedan <b>{unseen.toLocaleString("es-ES")}</b> sin ver: unas <b>{Math.ceil(unseen/daysLeft)}</b> al día para verlas todas.</p>}
-   <div className="home2Strip" aria-label="Lo visto de cada tema">{topicRows.map(({topic,total:topicTotal,seen:topicSeen})=>{const value=Math.round(topicSeen/topicTotal*100);return <button key={topic.id} type="button" onClick={()=>openTest(topic.id)} title={`Tema ${topic.id} · ${topic.title}: ${value} % visto`} aria-label={`Tema ${topic.id}, ${topic.title}: ${value} % visto`} style={{"--fill":`${value}%`}}><span>{topic.id}</span></button>})}</div>
-   <small className="home2StripNote">Cada cuadro es un tema: cuanto más lleno, más visto. Tócalo para hacer un test de ese tema.</small>
+   <span className="home2Sub">{allTopics?"Todos los temas":"Para reforzar"}</span>
+   <div className="home2TopicList">{(allTopics?topicRows:weakTopicRows(topicRows)).map(row=><HomeTopicRow key={row.topic.id} row={row} onOpen={()=>openTest(row.topic.id)}/>)}</div>
+   <small className="home2StripNote">Aciertos: <b className="bad">menos de 65 %</b> · <b className="mid">65–79 %</b> · <b className="good">80 % o más</b>. Toca un tema para hacer un test.</small>
+   <button type="button" className="home2More" onClick={()=>setAllTopics(value=>!value)} aria-expanded={allTopics}>{allTopics?"Ver solo los que reforzar":`Ver los ${topicRows.length} temas`} <ChevronDown className={allTopics?"up":""}/></button>
   </section>
   <div className="home2Links">
    <button type="button" onClick={()=>go("wrong")}><RotateCcw/> Falladas{failed?<b>{failed}</b>:null}</button>
