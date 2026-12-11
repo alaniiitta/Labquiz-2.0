@@ -84,7 +84,7 @@
     },
     {
       "id": 7,
-      "question": "El método de referencia para la medida de la concentración de colesterol total es una modificación del método de Abell- Kendall basado en la reacción de:",
+      "question": "El método de referencia para la medida de la concentración de colesterol total es una modificación del método de Abell-Kendall basado en la reacción de:",
       "options": {
         "A": "Reacción de Liebermann-Burchard.",
         "B": "Reacción sal de hierro-ácido.",
@@ -127,7 +127,7 @@
       "options": {
         "A": "Es un método directo.",
         "B": "No se puede aplicar para concentraciones de Triglicéridos superiores a 400 mg/dl.",
-        "C": "Calcula la concentración por diferencia entre el Colesterol total y el HDL- Colesterol.",
+        "C": "Calcula la concentración por diferencia entre el Colesterol total y el HDL-Colesterol.",
         "D": "Usa como precipitante el Fosfotungstato de Magnesio."
       },
       "page": 1,
@@ -582,8 +582,8 @@
       "options": {
         "A": "Quilomicrones",
         "B": "VLDL-colesterol y Quilomicrones",
-        "C": "LDL- colesterol",
-        "D": "LDL- colesterol y VLDL-Colesterol"
+        "C": "LDL-colesterol",
+        "D": "LDL-colesterol y VLDL-Colesterol"
       },
       "page": 5,
       "correctAnswer": "A",
@@ -656,7 +656,7 @@
     },
     {
       "id": 51,
-      "question": "En la electroforesis de lipoproteínas la región pre- beta corresponde a:",
+      "question": "En la electroforesis de lipoproteínas la región pre-beta corresponde a:",
       "options": {
         "A": "HDL.",
         "B": "LDL.",
@@ -812,10 +812,10 @@
     },
     {
       "id": 63,
-      "question": "¿En qué situación no debe utilizarse la fórmula de Friedewal para el cálculo de VLDL- colesterol?",
+      "question": "¿En qué situación no debe utilizarse la fórmula de Friedewal para el cálculo de VLDL-colesterol?",
       "options": {
         "A": "Cuando HDL-colesterol < 35 mg/dl",
-        "B": "Cuando LDL- colesterol es muy alta",
+        "B": "Cuando LDL-colesterol es muy alta",
         "C": "Cuando TG (triglicéridos) > 400 mg/dl",
         "D": "Cuando el colesterol total excede 300 mg/dl"
       },
@@ -999,7 +999,7 @@
         "A": "Contiene apoproteina B 100",
         "B": "Contiene Apoproteina A-I y A-II",
         "C": "Es la lipoproteína más pequeña y de mayor densidad",
-        "D": "Transporta el colesterol desde los tejidos extra- hepáticos al hígado para su excreción"
+        "D": "Transporta el colesterol desde los tejidos extra-hepáticos al hígado para su excreción"
       },
       "page": 8,
       "correctAnswer": "A",
@@ -1534,12 +1534,12 @@
       "question": "La fórmula de Friedewald se utiliza para la estimación LDL-colesterol. ¿Qué parámetros bioquímicos son necesarios para este cálculo?",
       "options": {
         "A": "Triglicéridos, colesterol total y APO A.",
-        "B": "Colesterol total, HDL-colesterol y VLDL- colesterol.",
+        "B": "Colesterol total, HDL-colesterol y VLDL-colesterol.",
         "C": "Quilomicrón, colesterol total y HDL-colesterol."
       },
       "page": 12,
       "correctAnswer": "B",
-      "correctText": "Colesterol total, HDL-colesterol y VLDL- colesterol."
+      "correctText": "Colesterol total, HDL-colesterol y VLDL-colesterol."
     },
     {
       "id": 120,

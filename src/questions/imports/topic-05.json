@@ -114,7 +114,7 @@
       "options": {
         "A": "La alfa1-antitripsina es un marcador característico del carcinoma hepatocelular.",
         "B": "La gamma-glutamil-transferasa es el indicador más sensible de la enfermedad de vías biliares",
-        "C": "La 5´nucleotidasa aumenta en la ictericia obstructiva.",
+        "C": "La 5'-nucleotidasa aumenta en la ictericia obstructiva.",
         "D": "El déficit de ceruloplasmina origina depósitos tóxicos de cobre."
       },
       "page": 1,
@@ -188,7 +188,7 @@
     },
     {
       "id": 15,
-      "question": "Señale la respuesta correcta en relación a los Anticuerpos frente al antígeno de superficie (anti- HBs)",
+      "question": "Señale la respuesta correcta en relación a los Anticuerpos frente al antígeno de superficie (anti-HBs)",
       "options": {
         "A": "Estos anticuerpos se detectan en la actualidad por técnicas de EIA.",
         "B": "La detección de este anticuerpo supone un estado inmunitario frente al HBsAg.",
@@ -229,7 +229,7 @@
       "id": 18,
       "question": "Señale cuál de las siguientes respuestas NO es un marcador utilizado en el diagnóstico de la Hepatitis Aguda:",
       "options": {
-        "A": "Anti-VHD lgM.",
+        "A": "Anti-VHD IgM.",
         "B": "Anti-VHC y ARN-VHC.",
         "C": "Anti-HBclgM y HBsAg.",
         "D": "Anti-HBs."
@@ -396,7 +396,7 @@
     },
     {
       "id": 31,
-      "question": "Cuando son positivos los marcadores HBsAg, HBcAc-lgM y HBeAg, probablemente nos encontramos frente a:",
+      "question": "Cuando son positivos los marcadores HBsAg, HBcAc-IgM y HBeAg, probablemente nos encontramos frente a:",
       "options": {
         "A": "Una hepatitis B crónica.",
         "B": "Una infección por virus Delta.",
@@ -583,7 +583,7 @@
         "A": "Lipasa",
         "B": "Colinesterasa",
         "C": "Creatin quinasa",
-        "D": "Garnma- glutamiltranspeptidasa"
+        "D": "Gamma-glutamiltranspeptidasa"
       },
       "page": 5,
       "correctAnswer": "B",
@@ -1012,11 +1012,11 @@
         "A": "La Transferrina es una alfa-globulina que se sintetiza en el hígado y tiene como principal función transportar hierro desde los tejidos a la médula ósea para reutilizarlo.",
         "B": "La Haptoglobina es una beta-globulina cuya principal función es unirse a la hemoglobina resultante de la lisis de los eritrocitos.",
         "C": "Cuando solicitan una muestra de crioglobulinas la jeringuilla debe de estar fría para evitar que se cristalicen.",
-        "D": "La alfa2 macroglobulina tiene como principal función inhibir el exceso de plasmina una vez saturada la capacidad inhibitoria de la alfa2- antiplasmina."
+        "D": "La alfa2 macroglobulina tiene como principal función inhibir el exceso de plasmina una vez saturada la capacidad inhibitoria de la alfa2-antiplasmina."
       },
       "page": 8,
       "correctAnswer": "D",
-      "correctText": "La alfa2 macroglobulina tiene como principal función inhibir el exceso de plasmina una vez saturada la capacidad inhibitoria de la alfa2- antiplasmina."
+      "correctText": "La alfa2 macroglobulina tiene como principal función inhibir el exceso de plasmina una vez saturada la capacidad inhibitoria de la alfa2-antiplasmina."
     },
     {
       "id": 79,
@@ -1037,7 +1037,7 @@
       "options": {
         "A": "HBs Ag.",
         "B": "Anti-HBc IgM.",
-        "C": "Anti- HBs.",
+        "C": "Anti-HBs.",
         "D": "HBe Ag."
       },
       "page": 8,
@@ -1361,7 +1361,7 @@
       "question": "Señale cuál, de estas proteínas, migra en la región alfa 2 del proteinograma:",
       "options": {
         "A": "Transferrina.",
-        "B": "Alfa- 1 antitripsina.",
+        "B": "Alfa-1 antitripsina.",
         "C": "Ceruloplasmina.",
         "D": "C3 y C4."
       },
@@ -1490,7 +1490,7 @@
       "id": 115,
       "question": "Respecto a la Proteína C Reactiva indicar la respuesta incorrecta:",
       "options": {
-        "A": "En respuesta a la acción de un organismo patógeno, su elevación se produce después de la IL- 6 y la procalcitonina.",
+        "A": "En respuesta a la acción de un organismo patógeno, su elevación se produce después de la IL-6 y la procalcitonina.",
         "B": "Aumenta en las primeras 24-48 horas, a veces hasta 1000 veces la concentración normal.",
         "C": "Forma parte de la inmunidad adquirida.",
         "D": "Su síntesis está inducida por las citicinas."
@@ -2010,14 +2010,14 @@
       "id": 155,
       "question": "¿Cuál de las siguientes enzimas de interés clínico se encuentra presente en todos los tejidos humanos, pero sólo en las enfermedades hepáticas provocan una elevación significativa de sus niveles séricos, encontrándose su mayor elevación en enfermedades colestásicas?:",
       "options": {
-        "A": "5´-nucleotidasa",
+        "A": "5'-nucleotidasa",
         "B": "Leucinaminopeptidasa",
         "C": "γ-glutamiltransferasa",
         "D": "Pseudocolinesterasa"
       },
       "page": 15,
       "correctAnswer": "A",
-      "correctText": "5´-nucleotidasa"
+      "correctText": "5'-nucleotidasa"
     },
     {
       "id": 156,
@@ -2452,10 +2452,10 @@
       "id": 189,
       "question": "Señale cuál de las siguientes combinaciones serológicas corresponde a un enfermo crónico de Hepatitis B:",
       "options": {
-        "A": "HBsAg+, IgM anti-HBc+, Anti-HBc total+, Anti- HBs+.",
-        "B": "HBsAg-, IgM anti-HBc-, Anti-HBc total-, Anti- HBs+.",
+        "A": "HBsAg+, IgM anti-HBc+, Anti-HBc total+, Anti-HBs+.",
+        "B": "HBsAg-, IgM anti-HBc-, Anti-HBc total-, Anti-HBs+.",
         "C": "HBsAg+, IgM anti-HBc-, Anti-HBc total+, Anti-HBs-.",
-        "D": "HBsAg+, IgM anti-HBc+, Anti-HBc total+, Anti- HBs-"
+        "D": "HBsAg+, IgM anti-HBc+, Anti-HBc total+, Anti-HBs-"
       },
       "page": 18,
       "correctAnswer": "C",
@@ -2544,7 +2544,7 @@
       "question": "¿Qué proteína utilizaremos como indicador de una reacción inflamatoria sistémica inducida por bacterias?",
       "options": {
         "A": "PCR.",
-        "B": "PRO- BNP.",
+        "B": "PRO-BNP.",
         "C": "Procalcitonina.",
         "D": "Albúmina"
       },
@@ -3700,7 +3700,7 @@
     },
     {
       "id": 286,
-      "question": "¿Cuál de las siguientes proteínas no está́ indicada para evaluar el estado nutricional?",
+      "question": "¿Cuál de las siguientes proteínas no está indicada para evaluar el estado nutricional?",
       "options": {
         "A": "Prealbúmina.",
         "B": "Alfa 1 glucoproteína ácida.",
@@ -4246,7 +4246,7 @@
     },
     {
       "id": 328,
-      "question": "Qué opción es más compatible ante un paciente con la siguiente serología frente a hepatitis B: HBsAg +/ANTI- HBs -/HBeAg -/ANTI- Hbe +/ANTI- HbcIgM -/ANTI- HbcIgG +/DNA VHB +:",
+      "question": "Qué opción es más compatible ante un paciente con la siguiente serología frente a hepatitis B: HBsAg +/ANTI-HBs -/HBeAg -/ANTI-Hbe +/ANTI-HbcIgM -/ANTI-HbcIgG +/DNA VHB +:",
       "options": {
         "A": "Infección crónica",
         "B": "Infección aguda",

@@ -17,7 +17,7 @@ const rows = [
  [13,"La alfa-talasemia silente se caracteriza por la deleción de:",["Un gen.","Dos genes.","Tres genes.","Cuatro genes."],0,0],
  [14,"La Bordetella pertussis produce en el ser humano:",["La tos ferina.","La varicela.","El sarampión.","La gripe."],0,0],
  [15,"El déficit de factor Von Willebrand (FvW) es un trastorno:",["Congénito autosómico dominante.","Autoinmune que afecta la coagulación.","Congénito recesivo.","Adquirido de la coagulación"],-1,0],
- [16,"¿Qué proteína utilizaremos como indicador de una reacción inflamatoria sistémica inducida por bacterias?",["PCR.","PRO- BNP.","Procalcitonina.","Albúmina"],2,0],
+ [16,"¿Qué proteína utilizaremos como indicador de una reacción inflamatoria sistémica inducida por bacterias?",["PCR.","PRO-BNP.","Procalcitonina.","Albúmina"],2,0],
  [17,"Causas de alcalosis metabólica:",["Exceso de mineralcorticoides","Cetoacidosis diabética","Insuficiencia renal crónica avanzada","Fístulas pancreáticas o biliares"],-1,0],
  [18,"Cuando observamos al microscopio un sedimento urinario, ¿qué forma tienen las células del epitelio de transición?",["Forma redondeada u oval y con un gran núcleo central.","Forma poligonal","Forma aplanada con un gran citoplasma y un pequeño núcleo","No tienen una forma concreta."],0,0],
  [19,"Para controlar los procesos de medida usando materiales de control y decidir la conformidad o disconformidad del proceso de medida, ¿qué gráfica tendremos en cuenta?",["Gráfica de Westgard.","Gráfica de Levey-Jenings.","Gráfica Cusum.","La B y la C son verdaderas."],3,0],

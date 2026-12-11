@@ -210,7 +210,7 @@ const questions = [
   {
     "id": 17,
     "number": 17,
-    "question": "Las gráficas de control estadístico o gráficas de Levy- Jenning para los resultados analíticos son imprescindibles en el laboratorio clínico para conocer:",
+    "question": "Las gráficas de control estadístico o gráficas de Levy-Jenning para los resultados analíticos son imprescindibles en el laboratorio clínico para conocer:",
     "answers": [
       "La exactitud y precisión entre pruebas de los resultados analíticos obtenidos con un mismo suero control.",
       "La exactitud y precisión día a día de los resultados analíticos obtenidos con un mismo suero control.",
@@ -2927,7 +2927,7 @@ const questions = [
   {
     "id": 231,
     "number": 231,
-    "question": "¿Qué norma internacional de calidad para un laboratorio de análisis y de calibración, tiene en cuenta las fases de pre-analítica, analítica y post- analítica?",
+    "question": "¿Qué norma internacional de calidad para un laboratorio de análisis y de calibración, tiene en cuenta las fases de pre-analítica, analítica y post-analítica?",
     "answers": [
       "ISO 17025.",
       "ISO 15189.",

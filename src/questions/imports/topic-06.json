@@ -115,11 +115,11 @@
         "A": "La velocidad de trasformación del substrato en producto depende de la afinidad de la enzima por el substrato.",
         "B": "La velocidad de trasformación depende de la cantidad de enzima presente.",
         "C": "La velocidad de trasformación también depende de la cantidad de substrato presente.",
-        "D": "Cuanto menor es la Km (constante de Michaelis- Menten) menor es la velocidad de acción de una enzima."
+        "D": "Cuanto menor es la Km (constante de Michaelis-Menten) menor es la velocidad de acción de una enzima."
       },
       "page": 1,
       "correctAnswer": "D",
-      "correctText": "Cuanto menor es la Km (constante de Michaelis- Menten) menor es la velocidad de acción de una enzima."
+      "correctText": "Cuanto menor es la Km (constante de Michaelis-Menten) menor es la velocidad de acción de una enzima."
     },
     {
       "id": 10,
@@ -152,7 +152,7 @@
       "question": "¿Cuál es la isoenzima de la CPK (Creatinquinasa) más específica para conocer el daño cerebral?",
       "options": {
         "A": "CK-MM.",
-        "B": "CK- MB.",
+        "B": "CK-MB.",
         "C": "CK-BB.",
         "D": "CK-SS."
       },
@@ -164,14 +164,14 @@
       "id": 13,
       "question": "Señale la RESPUESTA INCORRECTA:",
       "options": {
-        "A": "El BNP es una molécula más estable que el NT- proBNP en las muestras de suero y plasma.",
+        "A": "El BNP es una molécula más estable que el NT-proBNP en las muestras de suero y plasma.",
         "B": "Los péptidos natriuréticos actúan sobre el glomérulo renal.",
-        "C": "En circulación se detectan fragmentos de BNP y de NT- proBNP.",
+        "C": "En circulación se detectan fragmentos de BNP y de NT-proBNP.",
         "D": "Existe un péptido natriurético de tipo D, llamado DNP."
       },
       "page": 2,
       "correctAnswer": "A",
-      "correctText": "El BNP es una molécula más estable que el NT- proBNP en las muestras de suero y plasma."
+      "correctText": "El BNP es una molécula más estable que el NT-proBNP en las muestras de suero y plasma."
     },
     {
       "id": 14,
@@ -203,7 +203,7 @@
       "id": 16,
       "question": "De los siguientes biomarcadores, ¿cuál fue el primero en tener utilidad en el infarto de miocardio?",
       "options": {
-        "A": "CK- MB.",
+        "A": "CK-MB.",
         "B": "CK.",
         "C": "AST.",
         "D": "Troponina."
@@ -776,7 +776,7 @@
       "question": "Señale la respuesta correcta:",
       "options": {
         "A": "En clínica sólo tiene importancia el aumento de los niveles de troponinas.",
-        "B": "El Pro- BNP puede servir como marcador de sobrecarga de cavidades cardíacas y en la práctica diaria para el diagnóstico diferencial de la disnea de origen cardíaco frente a la disnea de origen respiratorio.",
+        "B": "El Pro-BNP puede servir como marcador de sobrecarga de cavidades cardíacas y en la práctica diaria para el diagnóstico diferencial de la disnea de origen cardíaco frente a la disnea de origen respiratorio.",
         "C": "La Troponina I es algo menos específica de la lesión miocárdica que la Troponina T.",
         "D": "a y b son correctas."
       },
@@ -903,7 +903,7 @@
     },
     {
       "id": 70,
-      "question": "Para determinar la actividad de la creatina quinasa- MB en suero, se utilizan:",
+      "question": "Para determinar la actividad de la creatina quinasa-MB en suero, se utilizan:",
       "options": {
         "A": "Métodos de inmunoinhibición.",
         "B": "Ensayos cromogénicos cualitativos.",
@@ -984,13 +984,13 @@
       "question": "Señale la respuesta correcta:",
       "options": {
         "A": "La vida media del Nt-ProBNP es inferior a la del BNP.",
-        "B": "En Atención Primaria la determinación de Nt- proBNP es muy eficaz para descartar la insuficiencia cardiaca dado su elevado valor predictivo negativo.",
+        "B": "En Atención Primaria la determinación de Nt-proBNP es muy eficaz para descartar la insuficiencia cardiaca dado su elevado valor predictivo negativo.",
         "C": "Es un péptido de actividad hormonal.",
         "D": "El sobrepeso influye aumentando las concentraciones de Nt-ProBNP."
       },
       "page": 7,
       "correctAnswer": "B",
-      "correctText": "En Atención Primaria la determinación de Nt- proBNP es muy eficaz para descartar la insuficiencia cardiaca dado su elevado valor predictivo negativo."
+      "correctText": "En Atención Primaria la determinación de Nt-proBNP es muy eficaz para descartar la insuficiencia cardiaca dado su elevado valor predictivo negativo."
     },
     {
       "id": 77,
@@ -1254,7 +1254,7 @@
     },
     {
       "id": 97,
-      "question": "Un valor bajo de Km (constante de Michaelis- Menten) indica:",
+      "question": "Un valor bajo de Km (constante de Michaelis-Menten) indica:",
       "options": {
         "A": "Poca afinidad de la enzima por la coenzima.",
         "B": "Gran afinidad de la enzima por el sustrato.",
@@ -1997,7 +1997,7 @@
       "id": 154,
       "question": "Señala el marcador liberado más precozmente en el infarto agudo de miocardio:",
       "options": {
-        "A": "CK- MB.",
+        "A": "CK-MB.",
         "B": "Troponina T.",
         "C": "Troponina l.",
         "D": "Mioglobina."

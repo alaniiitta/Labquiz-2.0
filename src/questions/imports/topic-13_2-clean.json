@@ -438,13 +438,13 @@
       "question": "Señale de entre las siguientes respuestas la que se considera una de las principales diferencias estructurales entre las bacterias gram-positivas y gram-negativas:",
       "options": {
         "A": "Las bacterias gram-negativas carecen de membrana lipídica.",
-        "B": "Las bacterias gram- positivas tienen una única membrana lipídica y las gram-negativas tiene dos.",
-        "C": "Las bacterias gram- positivas carecen de pared celular.",
-        "D": "La pared celular de las bacterias gram-positivas es mucho más delgada que la de las gram- negativas."
+        "B": "Las bacterias gram-positivas tienen una única membrana lipídica y las gram-negativas tiene dos.",
+        "C": "Las bacterias gram-positivas carecen de pared celular.",
+        "D": "La pared celular de las bacterias gram-positivas es mucho más delgada que la de las gram-negativas."
       },
       "page": 3,
       "correctAnswer": "B",
-      "correctText": "Las bacterias gram- positivas tienen una única membrana lipídica y las gram-negativas tiene dos."
+      "correctText": "Las bacterias gram-positivas tienen una única membrana lipídica y las gram-negativas tiene dos."
     },
     {
       "id": 35,
@@ -1397,7 +1397,7 @@
     },
     {
       "id": 108,
-      "question": "¿Cómo se observan los BAAR en la tinción de Ziehl- Neelsen?",
+      "question": "¿Cómo se observan los BAAR en la tinción de Ziehl-Neelsen?",
       "options": {
         "A": "Los BAAR se observan de color rojo sobre fondo azul.",
         "B": "Los BAAR se observan de color azul sobre fondo rojo.",
@@ -2115,7 +2115,7 @@
     },
     {
       "id": 164,
-      "question": "¿Cuál es el colorante de contraste en la tinción de Ziehl- Neelsen?",
+      "question": "¿Cuál es el colorante de contraste en la tinción de Ziehl-Neelsen?",
       "options": {
         "A": "Fucsina Fenicada.",
         "B": "Azul de Metileno.",
@@ -2610,7 +2610,7 @@
       "id": 202,
       "question": "Para el examen microscópico microbiológico del líquido pleural, ¿cuál de las siguientes tinciones hay que hacer?",
       "options": {
-        "A": "Se hará una tinción de Gram para comprobar la presencia de micobacterias y la tinción de Ziehl- Neelsen para comprobar la presencia de otras bacterias.",
+        "A": "Se hará una tinción de Gram para comprobar la presencia de micobacterias y la tinción de Ziehl-Neelsen para comprobar la presencia de otras bacterias.",
         "B": "Se realizará una tinción de Giemsa para comprobar la presencia de micobacterias y la tinción de auramina para comprobar la presencia de otras bacterias.",
         "C": "Se realizará una tinción de Kinyoun para comprobar la presencia de micobacterias y la tinción de Gram para comprobar la presencia de otras bacterias.",
         "D": "Se realizará una tinción de hematoxilina para comprobar la presencia de micobacterias y la tinción de ácido-resistente modificada para comprobar la presencia de otras bacterias."

@@ -114,7 +114,7 @@
       "options": {
         "A": "Hemoglobina Glicada.",
         "B": "Test de tolerancia oral a la glucosa.",
-        "C": "Test de O´sullivan.",
+        "C": "Test de O'Sullivan.",
         "D": "Todas son correctas"
       },
       "page": 1,
@@ -188,16 +188,16 @@
     },
     {
       "id": 15,
-      "question": "El test de O´Sullivan se realiza de la siguiente manera:",
+      "question": "El test de O'Sullivan se realiza de la siguiente manera:",
       "options": {
-        "A": "Administración de sobrecarga oral con 75g de glucosa y determinación de glucemia tras 60`.",
-        "B": "Administración de sobrecarga oral con 50g de glucosa y determinación de glucemia tras 60`.",
-        "C": "Administración de sobrecarga oral con 50g de glucosa y determinación de glucemia tras 90`.",
-        "D": "Administración de sobrecarga oral con 100g de glucosa y determinación de glucemia tras 60`."
+        "A": "Administración de sobrecarga oral con 75g de glucosa y determinación de glucemia tras 60'.",
+        "B": "Administración de sobrecarga oral con 50g de glucosa y determinación de glucemia tras 60'.",
+        "C": "Administración de sobrecarga oral con 50g de glucosa y determinación de glucemia tras 90'.",
+        "D": "Administración de sobrecarga oral con 100g de glucosa y determinación de glucemia tras 60'."
       },
       "page": 2,
       "correctAnswer": "B",
-      "correctText": "Administración de sobrecarga oral con 50g de glucosa y determinación de glucemia tras 60`."
+      "correctText": "Administración de sobrecarga oral con 50g de glucosa y determinación de glucemia tras 60'."
     },
     {
       "id": 16,

@@ -165,13 +165,13 @@
       "question": "¿Cuánto suele aumentar la concentración de Hb con la administración de una sola unidad de sangre?:",
       "options": {
         "A": "3 gr.",
-        "B": "1´5 gr.",
-        "C": "0´5 gr.",
+        "B": "1,5 gr.",
+        "C": "0,5 gr.",
         "D": "2 gr."
       },
       "page": 2,
       "correctAnswer": "B",
-      "correctText": "1´5 gr."
+      "correctText": "1,5 gr."
     },
     {
       "id": 14,
@@ -257,12 +257,12 @@
       "options": {
         "A": "Albúmina humana.",
         "B": "Inmunoglobulina anti-D",
-        "C": "Suero fisiológico NaCL al 0´9 %.",
+        "C": "Suero fisiológico NaCL al 0,9 %.",
         "D": "Factores de coagulación."
       },
       "page": 2,
       "correctAnswer": "C",
-      "correctText": "Suero fisiológico NaCL al 0´9 %."
+      "correctText": "Suero fisiológico NaCL al 0,9 %."
     },
     {
       "id": 21,
@@ -557,11 +557,11 @@
         "A": "ACD",
         "B": "Citrato trisódico",
         "C": "Citrato monosódico",
-        "D": "CPD- SAG- Manitol"
+        "D": "CPD-SAG- Manitol"
       },
       "page": 4,
       "correctAnswer": "D",
-      "correctText": "CPD- SAG- Manitol"
+      "correctText": "CPD-SAG- Manitol"
     },
     {
       "id": 44,
@@ -580,14 +580,14 @@
       "id": 45,
       "question": "La interpretación del grupo sanguíneo en porta es:",
       "options": {
-        "A": "Si aglutina el reactivo Anti- A y Anti-B: A negativo",
-        "B": "Si aglutina el reactivo Anti- B y Anti- D: B negativo",
+        "A": "Si aglutina el reactivo Anti-A y Anti-B: A negativo",
+        "B": "Si aglutina el reactivo Anti-B y Anti-D: B negativo",
         "C": "Si solamente aglutina el reactivo D: O negativo",
-        "D": "Si aglutinan los tres reactivos Anti-A, Anti-B, Anti- D: AB positivo"
+        "D": "Si aglutinan los tres reactivos Anti-A, Anti-B, Anti-D: AB positivo"
       },
       "page": 5,
       "correctAnswer": "D",
-      "correctText": "Si aglutinan los tres reactivos Anti-A, Anti-B, Anti- D: AB positivo"
+      "correctText": "Si aglutinan los tres reactivos Anti-A, Anti-B, Anti-D: AB positivo"
     },
     {
       "id": 46,
@@ -596,11 +596,11 @@
         "A": "La presencia de un anticuerpo irregular, por lo que deberíamos fenotipar al paciente",
         "B": "La presencia de un anticuerpo de tipo frío, por lo que deberíamos montar las pruebas a 37 ºC",
         "C": "Deberíamos montar un panel con células tratadas con enzimas",
-        "D": "Sospecharíamos de la presencia de un Anti- A1 que impide que crucen las bolsas"
+        "D": "Sospecharíamos de la presencia de un Anti-A1 que impide que crucen las bolsas"
       },
       "page": 5,
       "correctAnswer": "D",
-      "correctText": "Sospecharíamos de la presencia de un Anti- A1 que impide que crucen las bolsas"
+      "correctText": "Sospecharíamos de la presencia de un Anti-A1 que impide que crucen las bolsas"
     },
     {
       "id": 47,
@@ -763,13 +763,13 @@
       "question": "Los Ac del sistema ABO son:",
       "options": {
         "A": "Regulares, no activan el complemento.",
-        "B": "lgM, naturales, aglutinantes.",
-        "C": "lgM, aglutinantes, atraviesan la placenta.",
-        "D": "lgG, temperatura óptima 37 ºC"
+        "B": "IgM, naturales, aglutinantes.",
+        "C": "IgM, aglutinantes, atraviesan la placenta.",
+        "D": "IgG, temperatura óptima 37 ºC"
       },
       "page": 6,
       "correctAnswer": "B",
-      "correctText": "lgM, naturales, aglutinantes."
+      "correctText": "IgM, naturales, aglutinantes."
     },
     {
       "id": 60,
@@ -1207,7 +1207,7 @@
         "A": "No contiene hematíes",
         "B": "Contiene plaquetas, pero no leucocitos.",
         "C": "Para hemoterapia debe ser compatible con el Rh del receptor, pero nocon el grupo sanguíneo.",
-        "D": "La vida media del factor Vlll es de 24 horas."
+        "D": "La vida media del factor VIII es de 24 horas."
       },
       "page": 9,
       "correctAnswer": "A",
@@ -1230,14 +1230,14 @@
       "id": 95,
       "question": "Los anticuerpos del sistema Lewis son:",
       "options": {
-        "A": "lgA",
-        "B": "lgM",
-        "C": "lgG",
-        "D": "lgE"
+        "A": "IgA",
+        "B": "IgM",
+        "C": "IgG",
+        "D": "IgE"
       },
       "page": 10,
       "correctAnswer": "B",
-      "correctText": "lgM"
+      "correctText": "IgM"
     },
     {
       "id": 96,
@@ -1503,14 +1503,14 @@
       "id": 116,
       "question": "¿Qué anticuerpos desarrolla la madre en la anemia hemolítica del recién nacido o eritroblastosis fetal?:",
       "options": {
-        "A": "Anticuerpos lgM.",
-        "B": "Anticuerpos lgG.",
-        "C": "Anticuerpos lgE.",
-        "D": "Anticuerpos lgA."
+        "A": "Anticuerpos IgM.",
+        "B": "Anticuerpos IgG.",
+        "C": "Anticuerpos IgE.",
+        "D": "Anticuerpos IgA."
       },
       "page": 11,
       "correctAnswer": "B",
-      "correctText": "Anticuerpos lgG."
+      "correctText": "Anticuerpos IgG."
     },
     {
       "id": 117,
@@ -1545,7 +1545,7 @@
         "A": "AB-, O-",
         "B": "B-, O-",
         "C": "AB-, B-, A-, O-",
-        "D": "O+, O72"
+        "D": "O+, O-"
       },
       "page": 12,
       "correctAnswer": "C",
@@ -1722,7 +1722,7 @@
     },
     {
       "id": 133,
-      "question": "¿A qué grupo sanguíneo ABO pertenece un paciente con los siguientes resultados? GRUPO HEMATICO: Anti-A negativo, Anti- B positivo, Anti AB positivo GRUPO SERICO: con Hematíes A resultado positivo, con Hematíes B resultado negativo:",
+      "question": "¿A qué grupo sanguíneo ABO pertenece un paciente con los siguientes resultados? GRUPO HEMATICO: Anti-A negativo, Anti-B positivo, Anti AB positivo GRUPO SERICO: con Hematíes A resultado positivo, con Hematíes B resultado negativo:",
       "options": {
         "A": "A",
         "B": "B",
@@ -2323,8 +2323,8 @@
       "question": "¿En cuál de las siguientes situaciones se administra inmunoglobulina anti-D para prevenir la inmunización materna frente al Rh?:",
       "options": {
         "A": "Madre Rh negativo – Hijo Rh negativo.",
-        "B": "Madre Rh negativo con anticuerpo irregular anti- D – Hijo Rh negativo.",
-        "C": "Madre Rh negativo con anticuerpo irregular anti- D – Hijo Rh positivo.",
+        "B": "Madre Rh negativo con anticuerpo irregular anti-D – Hijo Rh negativo.",
+        "C": "Madre Rh negativo con anticuerpo irregular anti-D – Hijo Rh positivo.",
         "D": "Madre Rh negativo – Hijo Rh positivo."
       },
       "page": 18,
@@ -2660,18 +2660,18 @@
       "id": 205,
       "question": "Me dispongo a realizar las pruebas pretransfusionales a un recién nacido y debo tener en cuenta que difieren de las del adulto debido a numerosos motivos. ¿Cuál de las siguientes afirmaciones en relación a la transfusión de hematíes en un neonato es FALSA?",
       "options": {
-        "A": "El recién nacido carece de anticuerpos del sistema AB0, sólo tiene los que le haya podido transferir la madre, incluyendo anti-A y/o anti-B de clase lgG. Sin embargo, produce aloanticuerpos.",
+        "A": "El recién nacido carece de anticuerpos del sistema AB0, sólo tiene los que le haya podido transferir la madre, incluyendo anti-A y/o anti-B de clase IgG. Sin embargo, produce aloanticuerpos.",
         "B": "Si las pruebas de compatibilidad transfusional no muestran ningún aloanticuerpo no será necesario repetirlas durante los primeros 4 meses de vida.",
         "C": "Las pruebas pre transfusionales deben incluir el estudio de anticuerpos irregulares en muestra de la madre o del niño.",
         "D": "El recién nacido carece de anticuerpos del sistema ABO y no produce aloanticuerpos."
       },
       "page": 20,
       "correctAnswer": "A",
-      "correctText": "El recién nacido carece de anticuerpos del sistema AB0, sólo tiene los que le haya podido transferir la madre, incluyendo anti-A y/o anti-B de clase lgG. Sin embargo, produce aloanticuerpos."
+      "correctText": "El recién nacido carece de anticuerpos del sistema AB0, sólo tiene los que le haya podido transferir la madre, incluyendo anti-A y/o anti-B de clase IgG. Sin embargo, produce aloanticuerpos."
     },
     {
       "id": 206,
-      "question": "Para establecer el grupo ABO de un paciente, enfrento sus hematíes con reactivos anti- A y anti- B, y el suero o plasma con eritrocitos A y B. A veces se producen discrepancias entre ambas determinaciones, por ejemplo; una aglutinación no esperada en la prueba sérica. Esto nos sucede con Jorge, paciente ya anteriormente tipificado como A positivo sin problema, que sorprendentemente hoy presenta reacción sérica tanto con eritrocitos B como A. Señale cuál de las siguientes podría ser la causa:",
+      "question": "Para establecer el grupo ABO de un paciente, enfrento sus hematíes con reactivos anti-A y anti-B, y el suero o plasma con eritrocitos A y B. A veces se producen discrepancias entre ambas determinaciones, por ejemplo; una aglutinación no esperada en la prueba sérica. Esto nos sucede con Jorge, paciente ya anteriormente tipificado como A positivo sin problema, que sorprendentemente hoy presenta reacción sérica tanto con eritrocitos B como A. Señale cuál de las siguientes podría ser la causa:",
       "options": {
         "A": "Presencia en el plasma de un aloanti- M.",
         "B": "Que el paciente esté inmunodeprimido.",
@@ -2778,7 +2778,7 @@
       "question": "Señale la respuesta correcta respecto al sistema AB0 y al sistema Rh:",
       "options": {
         "A": "Los individuos con genotipo hh pertenecen al grupo Bombay y carecen de antígenos del sistema AB0.",
-        "B": "En las personas del grupo 0 se encuentra un anti- A1B, junto con un anti-A y anti-B individualizados.",
+        "B": "En las personas del grupo 0 se encuentra un anti-A1B, junto con un anti-A y anti-B individualizados.",
         "C": "El primer antígeno humano del sistema Rh que se descubrió es el D. Los individuos que poseen este antígeno son Rh +.",
         "D": "Todas son ciertas."
       },
@@ -3032,8 +3032,8 @@
       "id": 234,
       "question": "Los hematíes de una persona con grupo sanguíneo AB, tendrán los siguientes Anticuerpos.",
       "options": {
-        "A": "Anti-",
-        "B": "B) Anti-A.",
+        "A": "Anti-B.",
+        "B": "Anti-A.",
         "C": "Anti-AB.",
         "D": "Ninguno."
       },
@@ -3072,8 +3072,8 @@
       "question": "¿En cuál de las siguientes situaciones se administra inmunoglobulina anti-D para prevenir la inmunización materna frente al Rh?",
       "options": {
         "A": "Madre Rh negativo-Hijo Rh negativo",
-        "B": "Madre Rh negativo con anticuerpo irregular anti- D- Hijo Rh negativo",
-        "C": "Madre Rh negativo con anticuerpo irregular anti- D- Hijo Rh positivo",
+        "B": "Madre Rh negativo con anticuerpo irregular anti-D- Hijo Rh negativo",
+        "C": "Madre Rh negativo con anticuerpo irregular anti-D- Hijo Rh positivo",
         "D": "Madre Rh negativo - Hijo Rh positivo"
       },
       "page": 24,
@@ -3396,7 +3396,7 @@
     },
     {
       "id": 262,
-      "question": "Dada la cifra de hemoglobina, solicitan la transfusión de 2 concentrados de hematíes. En el estudio pretransfusional detectamos positividad en el escrutinio de anticuerpos irregulares y la prueba cruzada resulta positiva. El panel de identificación nos confirma que se trata de un anti- C. En este caso:",
+      "question": "Dada la cifra de hemoglobina, solicitan la transfusión de 2 concentrados de hematíes. En el estudio pretransfusional detectamos positividad en el escrutinio de anticuerpos irregulares y la prueba cruzada resulta positiva. El panel de identificación nos confirma que se trata de un anti-C. En este caso:",
       "options": {
         "A": "Realizar fenotipo C a la paciente y comprobar que es C negativo.",
         "B": "Realizar fenotipo C a las bolsas que no cruzan y comprobar que son C positivo.",
@@ -3670,7 +3670,7 @@
       "question": "Señale la opción no verdadera respecto a Ac frente a Ag sanguíneos.",
       "options": {
         "A": "Los anti-N son muy poco frecuentes y carecen de trascendencia clínica.",
-        "B": "Los anti-S y anti-s son habitualmente de clase lgG y ambos pueden ocasionar reacciones hemolíticas y enfermedad hemolítica del recién nacido (EHRN).",
+        "B": "Los anti-S y anti-s son habitualmente de clase IgG y ambos pueden ocasionar reacciones hemolíticas y enfermedad hemolítica del recién nacido (EHRN).",
         "C": "Los anticuerpos del sistema KIDD no pueden fijar el complemento.",
         "D": "Los anticuerpos del sistema DUFFY pueden producir EHRN."
       },
@@ -3723,7 +3723,7 @@
       "options": {
         "A": "ACD (ácido-citrato-dextrosa).",
         "B": "CPD (citrato-fosfato-dextrosa).",
-        "C": "CPD- Adenina.",
+        "C": "CPD-Adenina.",
         "D": "SAG-Manitol (salino-adenina-glucosa-manitol)."
       },
       "page": 30,
@@ -3854,7 +3854,7 @@
         "A": "Se produce como consecuencia de la destrucción de las plaquetas fetales/neonatales inducida por aloanticuerpos anti-plaquetarios presentes en el suero materno y dirigidos contra algún antígeno plaquetario específico que el feto o recién nacido (RN) ha heredado del padre",
         "B": "Se trata de una complicación de la gestación potencialmente muy grave, que en las situaciones de trombocitopenia severa puede cursar con una hemorragia intracraneal (HIC)",
         "C": "El anticuerpo más frecuentemente detectado es el anti-HPA-15",
-        "D": "Tras los anticuerpos de especificidad anti-HPA- 1a, los de especificidad anti-HPA-5b son los más frecuentemente identificados"
+        "D": "Tras los anticuerpos de especificidad anti-HPA-1a, los de especificidad anti-HPA-5b son los más frecuentemente identificados"
       },
       "page": 31,
       "correctAnswer": "C",
@@ -3866,7 +3866,7 @@
       "options": {
         "A": "Se realiza con el plasma del paciente.",
         "B": "Se realiza con hematíes del paciente.",
-        "C": "Determina la presencia de lgM en la muestra.",
+        "C": "Determina la presencia de IgM en la muestra.",
         "D": "Se hace tanto con el plasma como con los hematíes del sufriente."
       },
       "page": 32,

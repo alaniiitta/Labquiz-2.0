@@ -359,14 +359,14 @@
       "id": 28,
       "question": "La simetría estructural de la cápside del virus de la Inmunodeficiencia Humana (VIH) es:",
       "options": {
-        "A": "lcosaédrica.",
+        "A": "Icosaédrica.",
         "B": "Cilíndrica.",
         "C": "Helicoidal.",
         "D": "Esférica."
       },
       "page": 3,
       "correctAnswer": "A",
-      "correctText": "lcosaédrica."
+      "correctText": "Icosaédrica."
     },
     {
       "id": 29,
@@ -799,7 +799,7 @@
     },
     {
       "id": 62,
-      "question": "Que opción es más compatible ante un paciente con la siguiente serología frente a hepatitis B: HBsAg +/ANTI- HBs -/HBeAg -/ANTI- Hbe +/ANTI- HbcIgM -/ANTI- HbcIgG +/DNA VHB +:",
+      "question": "Que opción es más compatible ante un paciente con la siguiente serología frente a hepatitis B: HBsAg +/ANTI-HBs -/HBeAg -/ANTI-Hbe +/ANTI-HbcIgM -/ANTI-HbcIgG +/DNA VHB +:",
       "options": {
         "A": "Infección crónica",
         "B": "Infección aguda",
@@ -1696,7 +1696,7 @@
     },
     {
       "id": 131,
-      "question": "¿Qué secuencia del virus VIH amplifica el método RT- PCR?",
+      "question": "¿Qué secuencia del virus VIH amplifica el método RT-PCR?",
       "options": {
         "A": "El gen pang.",
         "B": "El gen 18.",
@@ -2541,7 +2541,7 @@
     },
     {
       "id": 196,
-      "question": "Tras leer un artículo sobre la variante Delta del SARS- COV-2 y su comportamiento epidemiológico, he entendido perfectamente la definición de virulencia que aporta la OMS, que es la siguiente:",
+      "question": "Tras leer un artículo sobre la variante Delta del SARS-COV-2 y su comportamiento epidemiológico, he entendido perfectamente la definición de virulencia que aporta la OMS, que es la siguiente:",
       "options": {
         "A": "El grado de agresividad de un virus, indicado por las tasas de incidencia y por su capacidad para invadir y lesionar los tejidos del huésped, o ambos parámetros.",
         "B": "El grado de toxicidad de un virus, indicado por las tasas de incidencia y por su capacidad para invadir y lesionar los tejidos del huésped, o ambos parámetros.",
@@ -3054,7 +3054,7 @@
     },
     {
       "id": 236,
-      "question": "Un resultado positivo mediante la técnica de Paul- Bunnell-Davidsohn en una muestra, indica presencia de:",
+      "question": "Un resultado positivo mediante la técnica de Paul-Bunnell-Davidsohn en una muestra, indica presencia de:",
       "options": {
         "A": "Campylobacter.",
         "B": "Rubeola.",
@@ -3612,7 +3612,7 @@
       "options": {
         "A": "El cultivo celular es el método de elección para el diagnóstico de infecciones víricas",
         "B": "Los virus no crecen en medios artificiales pues son intracelulares estrictos",
-        "C": "La detección de Ac tipo lgG e lgM es muy útil en algunas infecciones víricas",
+        "C": "La detección de Ac tipo IgG e IgM es muy útil en algunas infecciones víricas",
         "D": "Las técnicas de amplificación genómica son muy útiles para el diagnóstico de algunas infecciones víricas"
       },
       "page": 27,

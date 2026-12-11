@@ -282,7 +282,7 @@
       "question": "Ingresa un niño por urgencias con fiebre, adenopatías y dolor de cabeza. Se pide al laboratorio un frotis en el que se observan linfocitos atípicos, acompañado de leucocitosis. El estudio serológico es positivo para VEB (virus del Epstein-Barr) ¿De cuál de las siguientes enfermedades podría tratarse?",
       "options": {
         "A": "Leucemia mieloide crónica.",
-        "B": "Anemia hemolítica post- transfusional.",
+        "B": "Anemia hemolítica post-transfusional.",
         "C": "Mononucleosis infecciosa.",
         "D": "Leucemia linfocítica crónica."
       },
@@ -712,12 +712,12 @@
       "options": {
         "A": "Los valores normales no varían con la edad.",
         "B": "Incluye cuatro poblaciones linfocitarias.",
-        "C": "La tinción preferible es la tinción de May- Grunwald-Giemsa.",
+        "C": "La tinción preferible es la tinción de May-Grunwald-Giemsa.",
         "D": "Todas las respuestas son incorrectas."
       },
       "page": 5,
       "correctAnswer": "C",
-      "correctText": "La tinción preferible es la tinción de May- Grunwald-Giemsa."
+      "correctText": "La tinción preferible es la tinción de May-Grunwald-Giemsa."
     },
     {
       "id": 56,
@@ -1064,7 +1064,7 @@
         "A": "VSG",
         "B": "Proteína C reactiva.",
         "C": "Albúmina.",
-        "D": "lnmunoglobulinas."
+        "D": "Inmunoglobulinas."
       },
       "page": 8,
       "correctAnswer": "C",
@@ -1150,16 +1150,16 @@
     },
     {
       "id": 89,
-      "question": "El Síndrome de Bernard- Soulier podemos definirlo como:",
+      "question": "El Síndrome de Bernard-Soulier podemos definirlo como:",
       "options": {
         "A": "Déficit del complejo GPllb-llla de la membrana plaquetaria, sin alteraciones en la morfología plaquetar",
         "B": "Trombopenia de origen periférico",
         "C": "Trombocitosis sin alteraciones funcionales de las plaquetas",
-        "D": "Déficit del complejo GPlb- lX de la membrana plaquetaria, con plaquetas gigantes, con frecuencia trombopénicas"
+        "D": "Déficit del complejo GPIb-IX de la membrana plaquetaria, con plaquetas gigantes, con frecuencia trombopénicas"
       },
       "page": 9,
       "correctAnswer": "D",
-      "correctText": "Déficit del complejo GPlb- lX de la membrana plaquetaria, con plaquetas gigantes, con frecuencia trombopénicas"
+      "correctText": "Déficit del complejo GPIb-IX de la membrana plaquetaria, con plaquetas gigantes, con frecuencia trombopénicas"
     },
     {
       "id": 90,
@@ -2981,7 +2981,7 @@
     },
     {
       "id": 231,
-      "question": "La deficiencia congénita o disfunción de GPlb-IX-V, está asociada a:",
+      "question": "La deficiencia congénita o disfunción de GPIb-IX-V, está asociada a:",
       "options": {
         "A": "Enfermedad de Von Willebrand.",
         "B": "Hemofilia.",
@@ -3413,7 +3413,7 @@
         "A": "VSG",
         "B": "Proteína C reactiva.",
         "C": "Albúmina.",
-        "D": "lnmunoglobulinas."
+        "D": "Inmunoglobulinas."
       },
       "page": 27,
       "correctAnswer": "C",
@@ -3503,7 +3503,7 @@
       "options": {
         "A": "Muestra coagulada en el tubo con EDTA-K3",
         "B": "Paciente con antecedentes de hepatopatía",
-        "C": "Presencia de agregados plaquetarios EDTA- dependientes",
+        "C": "Presencia de agregados plaquetarios EDTA-dependientes",
         "D": "Paciente con trombocitemia esencial"
       },
       "page": 28,
@@ -3644,14 +3644,14 @@
       "id": 282,
       "question": "La caracterización por citometría de flujo de los leucocitos de sangre periférica comprende la realización de una técnica de:",
       "options": {
-        "A": "lnmunofijación",
-        "B": "lnmunoelectroforesis",
-        "C": "lnmunofluorescencia",
-        "D": "lnmunoblot"
+        "A": "Inmunofijación",
+        "B": "Inmunoelectroforesis",
+        "C": "Inmunofluorescencia",
+        "D": "Inmunoblot"
       },
       "page": 29,
       "correctAnswer": "C",
-      "correctText": "lnmunofluorescencia"
+      "correctText": "Inmunofluorescencia"
     },
     {
       "id": 283,

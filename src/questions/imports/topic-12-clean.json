@@ -203,14 +203,14 @@
       "id": 16,
       "question": "Existen en la actualidad múltiples técnicas rápidas que se utilizan en Microbiología para la detección de gérmenes de interés clínico, en orina (pneumococo, legionella, etc), en sangre (plasmodium) o en muestras respiratorias (VRS), como apoyo al diagnóstico, ¿cuál es el método utilizado principalmente en estas técnicas?",
       "options": {
-        "A": "lnmunofluorescencia.",
-        "B": "lnmunocromatografía.",
-        "C": "lnmunoensayo.",
+        "A": "Inmunofluorescencia.",
+        "B": "Inmunocromatografía.",
+        "C": "Inmunoensayo.",
         "D": "Ninguna de las anteriores."
       },
       "page": 2,
       "correctAnswer": "B",
-      "correctText": "lnmunocromatografía."
+      "correctText": "Inmunocromatografía."
     },
     {
       "id": 17,
@@ -412,26 +412,26 @@
       "question": "La llamada prueba de la avidez (indica la fuerza o afinidad del anticuerpo por el antígeno). Señale lo falso:",
       "options": {
         "A": "Ayuda a diferenciar si la infección es aguda o crónica.",
-        "B": "La avidez de la lgG por el antígeno, disminuye a medida que envejece la infección.",
+        "B": "La avidez de la IgG por el antígeno, disminuye a medida que envejece la infección.",
         "C": "Se usa en serología positiva a toxoplasma,",
-        "D": "Usa un reactivo disociante para \"despegar\" el Anticuerpo lgG del Antígeno."
+        "D": "Usa un reactivo disociante para \"despegar\" el Anticuerpo IgG del Antígeno."
       },
       "page": 3,
       "correctAnswer": "B",
-      "correctText": "La avidez de la lgG por el antígeno, disminuye a medida que envejece la infección."
+      "correctText": "La avidez de la IgG por el antígeno, disminuye a medida que envejece la infección."
     },
     {
       "id": 33,
       "question": "En las reacciones de aglutinación directa intentáremos utilizar como anticuerpos:",
       "options": {
-        "A": "lgA",
-        "B": "lgG",
-        "C": "lgM",
-        "D": "lgE"
+        "A": "IgA",
+        "B": "IgG",
+        "C": "IgM",
+        "D": "IgE"
       },
       "page": 4,
       "correctAnswer": "C",
-      "correctText": "lgM"
+      "correctText": "IgM"
     },
     {
       "id": 34,
@@ -964,14 +964,14 @@
       "id": 75,
       "question": "La técnica que permite la detección del complejo antígeno viral-anticuerpo, sobre una membrana de nitrocelulosa incluida en una cámara de reacción portátil gracias a la aparición de una línea coloreada. Se denomina:",
       "options": {
-        "A": "lnmunocromatografía",
+        "A": "Inmunocromatografía",
         "B": "Enzimoinmunoanálisis",
-        "C": "lnmunoelectrotransferencia",
+        "C": "Inmunoelectrotransferencia",
         "D": "Reacción de fijación del complemento antígeno- anticuerpo"
       },
       "page": 8,
       "correctAnswer": "A",
-      "correctText": "lnmunocromatografía"
+      "correctText": "Inmunocromatografía"
     },
     {
       "id": 76,
@@ -992,8 +992,8 @@
       "options": {
         "A": "Electroinmunodifusión.",
         "B": "Inmunonefelometría.",
-        "C": "lnmunoelectroforesis.",
-        "D": "lnmunodifusión radial."
+        "C": "Inmunoelectroforesis.",
+        "D": "Inmunodifusión radial."
       },
       "page": 8,
       "correctAnswer": "B",
@@ -1127,7 +1127,7 @@
     },
     {
       "id": 88,
-      "question": "Señale la respuesta correcta. En el diagnóstico serológico indirecto la lgM...",
+      "question": "Señale la respuesta correcta. En el diagnóstico serológico indirecto la IgM...",
       "options": {
         "A": "Se produce en la fase aguda de la infección y puede persistir hasta 4-6 meses",
         "B": "Se produce en la fase aguda de la infección y nunca persiste más de 3-5 días",
@@ -1181,10 +1181,10 @@
       "id": 92,
       "question": "Señale las técnicas más utilizadas para la cuantificación de inmunoglobulinas y complemento:",
       "options": {
-        "A": "lnmunoelectroforesis",
+        "A": "Inmunoelectroforesis",
         "B": "Citotoxicidad e inmunofijación",
         "C": "Nefelometría e inmunodifusión radial",
-        "D": "lnmunofluorescencia directa e indirecta"
+        "D": "Inmunofluorescencia directa e indirecta"
       },
       "page": 10,
       "correctAnswer": "C",
@@ -1247,7 +1247,7 @@
       "question": "En relación con la prueba de avidez, señale la respuesta incorrecta:",
       "options": {
         "A": "Existen reactivos comerciales para Toxoplasma y CMV",
-        "B": "Se utiliza un reactivo disociante para separar las lgG del antígeno específico",
+        "B": "Se utiliza un reactivo disociante para separar las IgG del antígeno específico",
         "C": "Diferencia infecciones agudas de crónicas",
         "D": "Cuanto más antigua es la infección, la avidez es menor"
       },

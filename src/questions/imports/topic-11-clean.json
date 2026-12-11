@@ -309,12 +309,12 @@
       "options": {
         "A": "Inmunidad celular específica con multiplicación de los linfocitos T citotóxicos.",
         "B": "Producción de interferón.",
-        "C": "Inmunidad humoral con aparición de anticuerpos locales (lgA).",
+        "C": "Inmunidad humoral con aparición de anticuerpos locales (IgA).",
         "D": "Respuesta inflamatoria inespecífica."
       },
       "page": 3,
       "correctAnswer": "C",
-      "correctText": "Inmunidad humoral con aparición de anticuerpos locales (lgA)."
+      "correctText": "Inmunidad humoral con aparición de anticuerpos locales (IgA)."
     },
     {
       "id": 25,
@@ -671,27 +671,27 @@
       "id": 52,
       "question": "En las infecciones crónicas se detectan inmunoglobulinas del tipo:",
       "options": {
-        "A": "lgG.",
-        "B": "lgM.",
-        "C": "lgE.",
+        "A": "IgG.",
+        "B": "IgM.",
+        "C": "IgE.",
         "D": "Todas son correctas"
       },
       "page": 5,
       "correctAnswer": "A",
-      "correctText": "lgG."
+      "correctText": "IgG."
     },
     {
       "id": 53,
-      "question": "El Factor Reumatoide consiste en anticuerpos dirigidos contra la lgG del propio paciente y son anticuerpos de tipo:",
+      "question": "El Factor Reumatoide consiste en anticuerpos dirigidos contra la IgG del propio paciente y son anticuerpos de tipo:",
       "options": {
-        "A": "lgD.",
-        "B": "lgE.",
-        "C": "lgG, lgM o lgA.",
+        "A": "IgD.",
+        "B": "IgE.",
+        "C": "IgG, IgM o IgA.",
         "D": "Ninguno de los anteriores."
       },
       "page": 5,
       "correctAnswer": "C",
-      "correctText": "lgG, lgM o lgA."
+      "correctText": "IgG, IgM o IgA."
     },
     {
       "id": 54,
@@ -918,14 +918,14 @@
       "id": 71,
       "question": "De las siguientes inmunoglobulinas, ¿cuál corresponde a una estructura pentamérica?:",
       "options": {
-        "A": "lg A.",
-        "B": "lg E",
-        "C": "lg M",
-        "D": "lg D"
+        "A": "IgA.",
+        "B": "IgE",
+        "C": "IgM",
+        "D": "IgD"
       },
       "page": 7,
       "correctAnswer": "C",
-      "correctText": "lg M"
+      "correctText": "IgM"
     },
     {
       "id": 72,
@@ -944,14 +944,14 @@
       "id": 73,
       "question": "En la respuesta inmune humoral, señala la frase correcta:",
       "options": {
-        "A": "Las lgA se pueden encontrar en mayor proporción en secreciones como la saliva.",
-        "B": "Las inmunoglobulinas tipo lgD son las de mayor tamaño.",
-        "C": "La tipo lgG son las de mayor tamaño.",
-        "D": "Las lgE suelen aparecen en enfermedades autoinmunes."
+        "A": "Las IgA se pueden encontrar en mayor proporción en secreciones como la saliva.",
+        "B": "Las inmunoglobulinas tipo IgD son las de mayor tamaño.",
+        "C": "La tipo IgG son las de mayor tamaño.",
+        "D": "Las IgE suelen aparecen en enfermedades autoinmunes."
       },
       "page": 7,
       "correctAnswer": "A",
-      "correctText": "Las lgA se pueden encontrar en mayor proporción en secreciones como la saliva."
+      "correctText": "Las IgA se pueden encontrar en mayor proporción en secreciones como la saliva."
     },
     {
       "id": 74,
@@ -970,27 +970,27 @@
       "id": 75,
       "question": "En las reacciones de aglutinación directa intentáremos utilizar como anticuerpos:",
       "options": {
-        "A": "lg A",
-        "B": "lg G",
-        "C": "lg M",
-        "D": "lg E"
+        "A": "IgA",
+        "B": "IgG",
+        "C": "IgM",
+        "D": "IgE"
       },
       "page": 7,
       "correctAnswer": "C",
-      "correctText": "lg M"
+      "correctText": "IgM"
     },
     {
       "id": 76,
       "question": "La capacidad de una sustancia de inducir una respuesta inmune se denomina propiamente:",
       "options": {
-        "A": "lnmunogenicidad.",
+        "A": "Inmunogenicidad.",
         "B": "Afinidad",
         "C": "Antigenidad.",
-        "D": "lnmunotolerancia"
+        "D": "Inmunotolerancia"
       },
       "page": 8,
       "correctAnswer": "A",
-      "correctText": "lnmunogenicidad."
+      "correctText": "Inmunogenicidad."
     },
     {
       "id": 77,
@@ -1074,14 +1074,14 @@
       "id": 83,
       "question": "Generalmente, en un paciente que se sospecha síndrome de Sjögren, ¿cuál de los siguientes anticuerpos será más determinante en el diagnóstico?",
       "options": {
-        "A": "Anti- Sm.",
-        "B": "Anti- SS-B/LA.",
+        "A": "Anti-Sm.",
+        "B": "Anti-SS-B/LA.",
         "C": "Anti-centrómeros.",
         "D": "Anti-Jo-1."
       },
       "page": 8,
       "correctAnswer": "B",
-      "correctText": "Anti- SS-B/LA."
+      "correctText": "Anti-SS-B/LA."
     },
     {
       "id": 84,
@@ -1542,21 +1542,21 @@
       "id": 119,
       "question": "La hipersensibilidad tipo II esta mediada por:",
       "options": {
-        "A": "lgE y mastocitos.",
-        "B": "lgG y respuestas citolítitas.",
-        "C": "lnmunocomplejos.",
+        "A": "IgE y mastocitos.",
+        "B": "IgG y respuestas citolítitas.",
+        "C": "Inmunocomplejos.",
         "D": "Linfocitos T."
       },
       "page": 11,
       "correctAnswer": "B",
-      "correctText": "lgG y respuestas citolítitas."
+      "correctText": "IgG y respuestas citolítitas."
     },
     {
       "id": 120,
       "question": "La hipersensibilidad tipo IV esta mediada por:",
       "options": {
-        "A": "lgE y mastocitos.",
-        "B": "lnmunocomplejos.",
+        "A": "IgE y mastocitos.",
+        "B": "Inmunocomplejos.",
         "C": "Linfocitos T.",
         "D": "Linfocitos B."
       },
@@ -1696,7 +1696,7 @@
     },
     {
       "id": 131,
-      "question": "¿Cuál de los siguientes, es un anticuerpo ANTI- ENA?",
+      "question": "¿Cuál de los siguientes, es un anticuerpo ANTI-ENA?",
       "options": {
         "A": "ANCA.",
         "B": "LKM.",
@@ -1854,14 +1854,14 @@
       "id": 143,
       "question": "¿Qué tipo de inmunoglobulina aparece primero en la hipersensibilidad inmediata?",
       "options": {
-        "A": "lgA",
-        "B": "lgD",
-        "C": "lgM",
-        "D": "lgE"
+        "A": "IgA",
+        "B": "IgD",
+        "C": "IgM",
+        "D": "IgE"
       },
       "page": 14,
       "correctAnswer": "D",
-      "correctText": "lgE"
+      "correctText": "IgE"
     },
     {
       "id": 144,
@@ -2034,16 +2034,16 @@
     },
     {
       "id": 157,
-      "question": "¿Qué tipo de lnmunoglobulina se produce con mayor actividad en mucosas?",
+      "question": "¿Qué tipo de Inmunoglobulina se produce con mayor actividad en mucosas?",
       "options": {
-        "A": "lgE",
-        "B": "lgA",
-        "C": "lgM",
-        "D": "lgG"
+        "A": "IgE",
+        "B": "IgA",
+        "C": "IgM",
+        "D": "IgG"
       },
       "page": 15,
       "correctAnswer": "B",
-      "correctText": "lgA"
+      "correctText": "IgA"
     },
     {
       "id": 158,
@@ -2086,7 +2086,7 @@
     },
     {
       "id": 161,
-      "question": "La lgA se produce sobretodo en:",
+      "question": "La IgA se produce sobretodo en:",
       "options": {
         "A": "La médula ósea",
         "B": "El bazo",
@@ -2437,12 +2437,12 @@
     },
     {
       "id": 188,
-      "question": "Pedro, paciente de 52 años ingresado con Covid- 19, ha participado en un estudio en el que se le administraba interferón beta (IFN-beta) como parte del tratamiento. El IFN-beta pertenece a un tipo de interferones ampliamente estudiados y que en la actualidad se utilizan como agentes terapéuticos para diversas enfermedades. Señale la respuesta correcta en relación al IFN- beta:",
+      "question": "Pedro, paciente de 52 años ingresado con Covid-19, ha participado en un estudio en el que se le administraba interferón beta (IFN-beta) como parte del tratamiento. El IFN-beta pertenece a un tipo de interferones ampliamente estudiados y que en la actualidad se utilizan como agentes terapéuticos para diversas enfermedades. Señale la respuesta correcta en relación al IFN-beta:",
       "options": {
         "A": "El IFN - beta es un interferón de tipo II que se usa para tratar la hepatitis C.",
         "B": "El IFN-beta es un interferón de tipo 1 que se usa para tratar la esclerosis múltiple.",
-        "C": "EI IFN- beta es un interferón de tipo II y el que se usa con más frecuencia en el tratamiento del cáncer.",
-        "D": "El IFN- beta es un interferón de tipo I que j unto con el IFN- gamma es una de las citoquinas más importantes de la inmunidad en la tuberculosis pulmonar."
+        "C": "EI IFN-beta es un interferón de tipo II y el que se usa con más frecuencia en el tratamiento del cáncer.",
+        "D": "El IFN-beta es un interferón de tipo I que j unto con el IFN-gamma es una de las citoquinas más importantes de la inmunidad en la tuberculosis pulmonar."
       },
       "page": 18,
       "correctAnswer": "B",
@@ -2450,16 +2450,16 @@
     },
     {
       "id": 189,
-      "question": "Recientemente he sido diagnosticada de una deficiencia selectiva de inmunoglobulina A. Ha sido un hallazgo casual y afortunadamente soy asintomática. En relación a la lgA soy conocedora de que:",
+      "question": "Recientemente he sido diagnosticada de una deficiencia selectiva de inmunoglobulina A. Ha sido un hallazgo casual y afortunadamente soy asintomática. En relación a la IgA soy conocedora de que:",
       "options": {
         "A": "Esta inmunoglobulina atraviesa la placenta.",
-        "B": "La deficiencia selectiva de lgA es la inmunodeficiencia primaria más común.",
+        "B": "La deficiencia selectiva de IgA es la inmunodeficiencia primaria más común.",
         "C": "De las 5 inmunoglobulinas principales, es la que presenta menor concentración sérica.",
         "D": "Se encuentra principalmente en las secreciones, en este caso en forma de monómero."
       },
       "page": 18,
       "correctAnswer": "B",
-      "correctText": "La deficiencia selectiva de lgA es la inmunodeficiencia primaria más común."
+      "correctText": "La deficiencia selectiva de IgA es la inmunodeficiencia primaria más común."
     },
     {
       "id": 190,
@@ -2684,7 +2684,7 @@
       "options": {
         "A": "lnterleukinas.",
         "B": "Factores de necrosis tumoral.",
-        "C": "lnterferones.",
+        "C": "Interferones.",
         "D": "Todas las anteriores."
       },
       "page": 20,
@@ -2836,14 +2836,14 @@
       "id": 219,
       "question": "¿Cuál de las siguientes inmunoglobulinas es una proteína pentamérica?",
       "options": {
-        "A": "lgA",
-        "B": "lgG",
-        "C": "lgM",
-        "D": "lgE"
+        "A": "IgA",
+        "B": "IgG",
+        "C": "IgM",
+        "D": "IgE"
       },
       "page": 21,
       "correctAnswer": "C",
-      "correctText": "lgM"
+      "correctText": "IgM"
     },
     {
       "id": 220,
@@ -2927,14 +2927,14 @@
       "id": 226,
       "question": "La hipersensibilidad de Tipo 1 está mediada por:",
       "options": {
-        "A": "lgG",
-        "B": "lgM",
-        "C": "lgA",
-        "D": "lgE"
+        "A": "IgG",
+        "B": "IgM",
+        "C": "IgA",
+        "D": "IgE"
       },
       "page": 22,
       "correctAnswer": "D",
-      "correctText": "lgE"
+      "correctText": "IgE"
     },
     {
       "id": 227,
@@ -3545,7 +3545,7 @@
       "id": 274,
       "question": "En referencia a las hipersensibilidades inmunológicas, ¿cuál de las siguientes afirmaciones es correcta?",
       "options": {
-        "A": "El tipo I da reacciones en las que los Ag son neutralizados por lgG.",
+        "A": "El tipo I da reacciones en las que los Ag son neutralizados por IgG.",
         "B": "El tipo III da reacciones Ag-Ac y produce inmunocomplejos circulantes.",
         "C": "El tipo IV da reacciones de anticuerpos tipo IgM e IgE.",
         "D": "El tipo IV da reacciones en las que los Ag se neutralizan específicamente con las IgA."
@@ -3753,14 +3753,14 @@
       "id": 290,
       "question": "¿Qué tipo de inmunoglobulina se produce de forma preferente contra los helmintos?",
       "options": {
-        "A": "lgE",
+        "A": "IgE",
         "B": "IgA",
-        "C": "lgM",
+        "C": "IgM",
         "D": "IgG"
       },
       "page": 28,
       "correctAnswer": "A",
-      "correctText": "lgE"
+      "correctText": "IgE"
     },
     {
       "id": 291,
@@ -3777,7 +3777,7 @@
     },
     {
       "id": 292,
-      "question": "¿Cómo se llama el proceso por el que la fagocitación de los gérmenes es facilitada por la unión a estos de sustancias como la lgG o fragmentos del complemento?",
+      "question": "¿Cómo se llama el proceso por el que la fagocitación de los gérmenes es facilitada por la unión a estos de sustancias como la IgG o fragmentos del complemento?",
       "options": {
         "A": "Diapédesis.",
         "B": "Quimiotactismo.",

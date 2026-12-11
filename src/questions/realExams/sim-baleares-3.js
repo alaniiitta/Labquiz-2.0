@@ -111,7 +111,7 @@ const rows = [
  ["R6","¿Qué enzima está elevada en el líquido peritoneal en las pancreatitis agudas?:",["Lipasa.","Solo se elevan en sangre, no en líquido peritoneal.","Creatinina.","A y b son correctas."],0,1],
  ["R7","La hemólisis de una muestra afecta:",["LDH","Bilirrubinas.","Potasio.","Todas son correctas."],3,1],
  ["R8","La tinción de Sudan III es útil para identificar en heces:",["Almidón.","Grasas neutras.","Proteínas.","Sangre oculta."],1,1],
- ["R9","Marcador más específico de la fase aguda de la Hepatitis B:",["HBs Ag","Anti- HBc IgM","Anti- HBs","HBe Ag"],1,1],
+ ["R9","Marcador más específico de la fase aguda de la Hepatitis B:",["HBs Ag","Anti-HBc IgM","Anti-HBs","HBe Ag"],1,1],
  ["R10","Norma ISO referida a calibración:",["15189","22870","17025","9001"],2,1]
 ];
 

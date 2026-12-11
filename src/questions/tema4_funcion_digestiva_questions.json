@@ -1061,14 +1061,14 @@
       "id": 82,
       "question": "En jóvenes y adultos ¿con qué prueba/s se debe iniciar el diagnóstico serológico de la enfermedad celíaca?",
       "options": {
-        "A": "Anticuerpo anti-transglutaminasa lgG",
-        "B": "Anticuerpos anti-transglutaminasa lgA",
+        "A": "Anticuerpo anti-transglutaminasa IgG",
+        "B": "Anticuerpos anti-transglutaminasa IgA",
         "C": "Anticuerpos anti-péptidos deaminados de gliadina",
-        "D": "Inmunoglobulina A y anticuerpos anti- transglutaminasa lg A"
+        "D": "Inmunoglobulina A y anticuerpos anti-transglutaminasa IgA"
       },
       "page": 8,
       "correctAnswer": "D",
-      "correctText": "Inmunoglobulina A y anticuerpos anti- transglutaminasa lg A"
+      "correctText": "Inmunoglobulina A y anticuerpos anti-transglutaminasa IgA"
     },
     {
       "id": 83,

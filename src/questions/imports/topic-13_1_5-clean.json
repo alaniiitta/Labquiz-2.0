@@ -487,7 +487,7 @@
     },
     {
       "id": 38,
-      "question": "¿Cuál de los siguientes Streptococcus es beta- hemolítico y habitual del tracto respiratorio?",
+      "question": "¿Cuál de los siguientes Streptococcus es beta-hemolítico y habitual del tracto respiratorio?",
       "options": {
         "A": "S. agalactiae.",
         "B": "S. faecalis.",
@@ -1298,7 +1298,7 @@
         "A": "Haber padecido tuberculosis.",
         "B": "La actividad de los linfocitos A.",
         "C": "No haber padecido tuberculosis.",
-        "D": "Presencia de anticuerpos lgM específicos contra el coco tuberculoso"
+        "D": "Presencia de anticuerpos IgM específicos contra el coco tuberculoso"
       },
       "page": 9,
       "correctAnswer": "A",
@@ -1699,7 +1699,7 @@
       "question": "¿Qué prueba se utiliza para controlar la eficacia del tratamiento de la sífilis?",
       "options": {
         "A": "Inmunofluorescencia de Treponema pallidum con suero absorbido (FTA-ABS).",
-        "B": "Hemaglutinación de Treponema pallidum (MHA- TP).",
+        "B": "Hemaglutinación de Treponema pallidum (MHA-TP).",
         "C": "Rapid plasma reagin (RPR) y Venereal Disease Research Laboratory (VDRL).",
         "D": "Western Blot."
       },
@@ -2968,7 +2968,7 @@
         "A": "TPHA.",
         "B": "FTA-Abs.",
         "C": "VDRL.",
-        "D": "lnmunoblot."
+        "D": "Inmunoblot."
       },
       "page": 20,
       "correctAnswer": "C",
@@ -2992,11 +2992,11 @@
       "options": {
         "A": "Tinción de Giemsa.",
         "B": "Tinción de Gram.",
-        "C": "Tinción de Ziehl- Neelsen."
+        "C": "Tinción de Ziehl-Neelsen."
       },
       "page": 21,
       "correctAnswer": "C",
-      "correctText": "Tinción de Ziehl- Neelsen."
+      "correctText": "Tinción de Ziehl-Neelsen."
     },
     {
       "id": 232,
