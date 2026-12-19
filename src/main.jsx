@@ -137,6 +137,24 @@ const getAllQuestions=(full=false)=>topics.flatMap(topic=>(full?fullQuestionBank
 // baraja una copia (Fisher-Yates) para repetir un test en otro orden
 const shuffledCopy=items=>{const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
 const SIMULACRUM_MIN=60;
+// Repetición espaciada: preguntas cuya fecha de próximo repaso es hoy o ya pasó (las que no se
+// hicieron otro día se acumulan). Las marcadas «ya me la sé» no cuentan hasta volver a responderlas.
+const DUE_DAY_MS=24*60*60*1000;
+const DUE_MAX=50;
+const dueReview=(progress,now=new Date())=>{
+ const start=new Date(now);start.setHours(0,0,0,0);
+ const end=start.getTime()+DUE_DAY_MS;
+ const due=[];let overdue=0,tomorrow=0;
+ getAllQuestions().forEach(question=>{
+  const state=progress?.[getQuestionIdForProgress(question)];
+  if(!state?.vecesVista||!state.fechaProximoRepaso)return;
+  if(state.marcadaAprendida&&(Number(state.actualizadoEn)||0)>=(Number(state.ultimaVezVista)||0))return;
+  if(state.fechaProximoRepaso<end){due.push({question,at:state.fechaProximoRepaso});if(state.fechaProximoRepaso<start.getTime())overdue++;}
+  else if(state.fechaProximoRepaso<end+DUE_DAY_MS)tomorrow++;
+ });
+ due.sort((a,b)=>a.at-b.at);
+ return {due:due.map(item=>item.question),overdue,tomorrow};
+};
 const LAW_TOPIC=24;
 // examen real: solo el simulacro de 100 (1 h 30 min, cada 4 fallos restan 1 acierto, las en blanco no restan)
 const EXAM_COUNT=100;
@@ -200,7 +218,7 @@ const restoreSavedQuestions=saved=>{
 };
 const loadResumableTest=()=>{
  const session=loadSavedTest();
- if(!session||!["topic","failed","mixed","notes"].includes(session.mode)) return null;
+ if(!session||!["topic","failed","mixed","notes","due"].includes(session.mode)) return null;
  const questions=restoreSavedQuestions(session.questions);
  if(!questions) return null;
  const index=Math.min(Math.max(0,Number(session.index)||0),questions.length-1);
@@ -437,6 +455,8 @@ const HomeTopicRow=({row,onOpen})=>{const value=Math.round(row.seen/row.total*10
 // y las notas. Las preguntas de hoy salen del mismo cálculo que tenía el plan de estudio.
 function HomePage({go,openTest,openExam,progress,examHistory,examDeleted,reviewHistory}){
  const [freshCount,setFreshCount]=useState(30);
+ const dueInfo=useMemo(()=>dueReview(progress),[progress]);
+ const dueCount=dueInfo.due.length;
  const [savedExam]=useState(()=>loadResumableExam());
  const [savedTest]=useState(()=>loadResumableTest());
  const today=new Date();today.setHours(0,0,0,0);
@@ -464,6 +484,11 @@ const examDate=getExamDate();
   {examDate&&daysLeft>=0&&<p className="home2Countdown"><Hourglass/><span>{daysLeft>0?<>Faltan <b>{daysLeft} días</b> · examen el</>:<b>¡Hoy es el examen! Mucha suerte</b>} {examDate.toLocaleDateString("es-ES",{day:"numeric",month:"long"})}</span></p>}
   {(savedExam||savedTest)&&<button type="button" className="home2Resume" onClick={()=>savedExam?openExam(true):openTest(null)}><Play/><div><b>{savedExam?"Tienes un simulacro a medias":"Tienes un test a medias"}</b><small>{savedExam?`${Object.keys(savedExam.answers).length} de ${savedExam.questions.length} respondidas`:`${Object.keys(savedTest.answers).length} de ${savedTest.questions.length} respondidas`}</small></div><span>Continuar <ChevronRight/></span></button>}
   <section className="home2Start" aria-label="Empezar">
+   <div className={`home2Card due${dueCount?"":" done"}`}>
+    <div className="home2CardHead"><span className="home2Icon">{dueCount?<CalendarDays/>:<CheckCircle2/>}</span><div><b>Te tocan hoy</b><small>{dueCount?<>{dueCount===1?"Pregunta":"Preguntas"} por repasar{dueInfo.overdue?<> · <em>{dueInfo.overdue.toLocaleString("es-ES")} {dueInfo.overdue===1?"acumulada":"acumuladas"} de otros días</em></>:null}</>:"Nada pendiente para hoy"}</small></div>{dueCount>0&&<strong className="home2DueCount">{dueCount.toLocaleString("es-ES")}</strong>}</div>
+    {dueCount>0?<>{dueCount>DUE_MAX&&<p className="home2Note">Se hacen de {DUE_MAX} en {DUE_MAX}, empezando por las más atrasadas.</p>}<button type="button" className="primary" onClick={()=>openTest(null,"due",null,DUE_MAX)}>{dueCount>DUE_MAX?`Repasar ${DUE_MAX} de ${dueCount.toLocaleString("es-ES")}`:`Repasar ${dueCount===1?"la pregunta":`las ${dueCount}`}`}</button></>
+     :<p className="home2Note">{dueInfo.tomorrow?`Mañana te tocarán ${dueInfo.tomorrow.toLocaleString("es-ES")}.`:"Cada pregunta que respondas volverá aquí el día que te toque repasarla: al día siguiente si la fallas, y cada vez más tarde si la aciertas (3, 7, 14, 30 y 60 días)."}</p>}
+   </div>
    <div className="home2Card fresh">
     <div className="home2CardHead"><span className="home2Icon"><Layers3/></span><div><b>Repaso</b><small>Preguntas al azar de todos los temas</small></div></div>
     <div className="home2Choice">{[30,50].map(value=><button key={value} type="button" className={freshCount===value?"selected":""} onClick={()=>setFreshCount(value)}>{value}</button>)}</div>
@@ -602,9 +627,10 @@ const crossTopicCopy={
  fresh:{backPage:"review",backLabel:"Volver a Repaso",emptyTitle:"No hay preguntas disponibles",emptyText:"No quedan preguntas en los temas activos.",restartLabel:"Volver a Repaso"},
  mixed:{backPage:"review",backLabel:"Volver al repaso general",emptyTitle:"No hay preguntas disponibles todavía",emptyText:"Añade preguntas a los temas para poder generar un repaso general.",restartLabel:"Volver al repaso"},
  numbers:{backPage:"review",backLabel:"Volver a Repaso",emptyTitle:"No hay preguntas de cifras",emptyText:"No se han encontrado preguntas con valores numéricos en los temas activos.",restartLabel:"Otro test de cifras"},
+ due:{backPage:"home",backLabel:"Volver a Inicio",emptyTitle:"Hoy no te toca ninguna",emptyText:"Ya has repasado todas las preguntas que tocaban hoy.",restartLabel:"Volver a Inicio"},
  cheat:{backPage:"cheatsheet",backLabel:"Volver a la chuleta",emptyTitle:"No hay preguntas en la chuleta",emptyText:"Las preguntas que falles aparecerán en la chuleta.",restartLabel:"Volver a la chuleta"}
 };
-const crossTopicTitle={search:"Preguntas buscadas",fresh:"Test de repaso",failed:"Preguntas falladas",notes:"Mis aclaraciones",numbers:"Cifras y valores",cheat:"Chuleta de fallos"};
+const crossTopicTitle={due:"Te tocan hoy",search:"Preguntas buscadas",fresh:"Test de repaso",failed:"Preguntas falladas",notes:"Mis aclaraciones",numbers:"Cifras y valores",cheat:"Chuleta de fallos"};
 
 function TestPage({hubTabs=null,go,onChangeTopic,initialTopicId=null,initialQuestionIds=null,reviewEntry=null,onRecordReview,initialQuestionCount=null,repeatRatio=0,usedExamIds,label=null,returnTo=null,onReturn,mode:initialMode="topic",questionProgress={},onProgressChange,favorites=[],onToggleFavorite,onMarkLearned,notes={},onSaveNote,onConfidence,confidenceLog={},onRecordExam}){
  const [mode,setMode]=useState(initialMode);
@@ -621,6 +647,7 @@ function TestPage({hubTabs=null,go,onChangeTopic,initialTopicId=null,initialQues
   if(initialMode==="failed"){const failedQuestions=getFailedQuestions(questionProgress);const selectedFailedQuestions=initialQuestionIds?.length?failedQuestions.filter(question=>initialQuestionIds.includes(getQuestionIdForProgress(question))):failedQuestions;return selectSmartQuestions(selectedFailedQuestions,questionProgress,selectedFailedQuestions.length).map(question=>shuffleQuestionOptions(question));}
   if(initialMode==="numbers"){const pool=getNumberQuestions();return selectSmartQuestions(pool,questionProgress,Math.min(initialQuestionCount??20,pool.length)).map(question=>shuffleQuestionOptions(question));}
   if(initialMode==="notes"||initialMode==="cheat"){const ids=new Set(initialQuestionIds??[]);const pool=getAllQuestions(true).filter(question=>ids.has(getQuestionIdForProgress(question)));return selectSmartQuestions(pool,questionProgress,pool.length).map(question=>shuffleQuestionOptions(question));}
+  if(initialMode==="due") return shuffledCopy(dueReview(questionProgress).due.slice(0,initialQuestionCount??DUE_MAX)).map(question=>shuffleQuestionOptions(question));
   if(initialMode==="fresh") return selectWithRepeatLimit(getAllQuestions(),questionProgress,initialQuestionCount??30,repeatRatio??0).map(question=>shuffleQuestionOptions(question));
   if(initialMode==="mixed") return ((initialQuestionCount??20)>=SIMULACRUM_MIN?selectSimulacrumQuestions(initialQuestionCount,questionProgress,usedExamIds?.()):limitLawShare(selectSmartQuestions(getAllQuestions(),questionProgress,initialQuestionCount??20),getAllQuestions(),initialQuestionCount??20,questionProgress)).map(question=>shuffleQuestionOptions(question));
   if(!initialTopicId) return [];
@@ -641,7 +668,7 @@ function TestPage({hubTabs=null,go,onChangeTopic,initialTopicId=null,initialQues
  const attemptRef=useRef(Date.now());
  const recordedRef=useRef(restoredReview?attemptRef.current:null);
  // los tests de Repaso (rápido, con menos repetidas y de cifras) van a «Mis repasos», aparte
- const isReviewTest=(mode==="mixed"&&!isSimulacrum)||mode==="fresh"||mode==="numbers";
+ const isReviewTest=(mode==="mixed"&&!isSimulacrum)||mode==="fresh"||mode==="numbers"||mode==="due";
  useEffect(()=>{if(!done||!isReviewTest||recordedRef.current===attemptRef.current||!Object.keys(answersByIndex).length)return;recordedRef.current=attemptRef.current;onRecordReview?.(examHistoryEntry({kind:mode,questions:testQuestions,answers:answersByIndex,confidence:confByIndex,startedAt:attemptRef.current,finish:{auto:false,endedAt:Date.now()}}))},[done]);
  useEffect(()=>{if(!done||!isSimulacrum||recordedRef.current===attemptRef.current||!Object.keys(answersByIndex).length)return;recordedRef.current=attemptRef.current;onRecordExam?.(examHistoryEntry({kind:"sim",questions:testQuestions,answers:answersByIndex,confidence:confByIndex,startedAt:attemptRef.current,finish:{auto:false,endedAt:Date.now()}}))},[done]);
 
@@ -1114,7 +1141,7 @@ function QuestionSearch({progress,onStart}){
 
 // «Mis repasos»: los tests de la página Repaso, aparte de los simulacros
 const REVIEW_HISTORY_LIMIT=60;
-const REVIEW_KIND_LABEL={mixed:"Repaso sin límite",fresh:"Test de repaso",numbers:"Cifras y valores"};
+const REVIEW_KIND_LABEL={due:"Te tocan hoy",mixed:"Repaso sin límite",fresh:"Test de repaso",numbers:"Cifras y valores"};
 const reviewEntryScore=entry=>{const restored=restoreExamFromHistory(entry);if(!restored)return null;let correct=0,wrong=0;restored.questions.forEach((question,index)=>{if(!Object.prototype.hasOwnProperty.call(restored.answers,index))return;if(restored.answers[index]===question.correctAnswer)correct++;else wrong++});const total=restored.questions.length;return {correct,wrong,blank:total-correct-wrong,total,pct:total?Math.round(correct/total*100):0}};
 const reviewRows=history=>(history??[]).map(entry=>({entry,score:reviewEntryScore(entry)})).filter(row=>row.score).sort((a,b)=>b.entry.endedAt-a.entry.endedAt);
 const formatReviewTime=time=>new Date(time).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});

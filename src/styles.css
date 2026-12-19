@@ -630,3 +630,4 @@ details.realExamCase summary{cursor:pointer;font-weight:750;color:var(--primary)
 @media(max-width:700px){.updateBanner{margin-inline:18px}}
 
 .startOverCard .startOverKeep{margin-top:8px}.startOverButton{color:var(--danger)!important;border-color:color-mix(in srgb,var(--danger) 45%,transparent)!important}.startOverButton:disabled{opacity:.5;cursor:default}
+.home2Card.due .home2CardHead{align-items:center}.home2Card.due .home2CardHead>div{flex:1;min-width:0}.home2Card.due small em{font-style:normal;color:var(--danger);font-weight:700}.home2DueCount{font-size:28px;font-weight:850;color:var(--primary);line-height:1}.home2Card.due.done .home2Icon{color:#1d7a57}
